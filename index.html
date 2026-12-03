@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee8ff">
+  <meta name="description" content="An interactive Class XI Artificial Intelligence revision handbook.">
+  <title>AI Handbook XI — Revision Studio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div>
+          <strong>Revision Studio</strong>
+          <small>STUDENT HANDBOOK · XI</small>
+        </div>
+      </div>
+
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav-link active" data-view="dashboard">◫ <span>Dashboard</span></button>
+      <button class="nav-link" data-view="chapters">▤ <span>Study notes</span></button>
+      <button class="nav-link" data-view="flashcards">▧ <span>Flashcards</span></button>
+      <button class="nav-link" data-view="practice">✳ <span>Practice arena</span></button>
+      <button class="nav-link" data-view="mindmaps">⌘ <span>Mind maps</span></button>
+      <button class="nav-link" data-view="doubts">⌕ <span>Ask / search doubts</span></button>
+
+      <div class="side-label">YOUR PROGRESS</div>
+      <button class="nav-link" data-view="achievements">◇ <span>Achievements</span></button>
+      <button class="nav-link" data-view="focus">◷ <span>Focus room</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="mini-progress">
+          <div class="mini-progress-top">
+            <span>Overall progress</span>
+            <strong id="sideProgress">0%</strong>
+          </div>
+          <div class="progress-track"><div id="sideProgressBar"></div></div>
+          <small>Keep going. One concept at a time.</small>
+        </div>
+        <button class="nav-link" id="printButton">▧ <span>Print / Save PDF</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div>
+          <div class="eyebrow" id="topEyebrow">YOUR LEARNING SPACE</div>
+          <h1 id="pageTitle">Welcome back.</h1>
+        </div>
+        <div class="top-actions">
+          <div class="streak-pill">✦ <span id="streakCount">0</span> day streak</div>
+          <div class="avatar">XI</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-tag">THE AI STUDENT HANDBOOK · CLASS XI</span>
+            <h2>Understand the ideas.<br><em>Master the concepts.</em></h2>
+            <p>Your personal revision space for Units 1–5. Learn, practise, track your weak areas and build confidence.</p>
+            <button class="primary-button" data-goto="chapters">Continue studying <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="orb orb-three"></div>
+            <div class="orbit-label">AI <small>XI</small></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon lilac">▤</span>
+            <div class="stat-number" id="completedCount">0/5</div>
+            <div class="stat-label">Units completed</div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon peach">✦</span>
+            <div class="stat-number" id="xpCount">0 XP</div>
+            <div class="stat-label">Experience points</div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon blue">◎</span>
+            <div class="stat-number" id="accuracyCount">—</div>
+            <div class="stat-label">Quiz accuracy</div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green">◷</span>
+            <div class="stat-number" id="minutesCount">0 min</div>
+            <div class="stat-label">Focus time</div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR SYLLABUS</span><h2>Pick up where you left off</h2></div>
+          <button class="text-button" data-goto="chapters">All units →</button>
+        </div>
+        <div class="unit-grid" id="dashboardUnits"></div>
+
+        <div class="dashboard-lower">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">QUICK PRACTICE</span><h3>Test what you know</h3></div><span class="soft-icon">✳</span></div>
+            <p>Short quizzes help you identify concepts that need another look.</p>
+            <button class="secondary-button" data-goto="practice">Enter practice arena →</button>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">STAY CONSISTENT</span><h3>Your next focus session</h3></div><span class="soft-icon">◷</span></div>
+            <p>Try a 25-minute focus session, followed by a short break.</p>
+            <button class="secondary-button" data-goto="focus">Open focus room →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-chapters">
+        <div class="section-heading">
+          <div><span class="eyebrow">THE HANDBOOK</span><h2>Study notes</h2><p class="muted">Choose a unit to open its revision notes.</p></div>
+        </div>
+        <div class="chapter-layout">
+          <div class="chapter-list" id="chapterList"></div>
+          <article class="notes-panel" id="notesPanel">
+            <div class="empty-state"><span>✧</span><h3>Choose a unit</h3><p>Your notes will appear here.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-flashcards">
+        <div class="section-heading"><div><span class="eyebrow">ACTIVE RECALL</span><h2>Flashcards</h2><p class="muted">Try to answer before revealing the back.</p></div></div>
+        <div class="flashcard-wrap">
+          <div class="flashcard-meta"><span id="flashUnit">UNIT 1</span><span id="flashCount">1 / 1</span></div>
+          <button class="flashcard" id="flashcard">
+            <span class="flashcard-kicker" id="flashKicker">QUESTION</span>
+            <span class="flashcard-text" id="flashText">Loading flashcards…</span>
+            <span class="flashcard-hint" id="flashHint">Tap to reveal answer</span>
+          </button>
+          <div class="flash-actions">
+            <button class="secondary-button" id="flashPrev">← Previous</button>
+            <button class="primary-button" id="flashNext">Next card →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="section-heading"><div><span class="eyebrow">CHECK YOUR UNDERSTANDING</span><h2>Practice arena</h2><p class="muted">Choose a challenge. Incorrect answers are saved for revision.</p></div></div>
+        <div class="challenge-grid">
+          <article class="challenge-card"><span class="challenge-symbol">✳</span><h3>Quick quiz</h3><p>Short unit-wise multiple-choice practice.</p><button class="secondary-button" id="startQuiz">Start quiz →</button></article>
+          <article class="challenge-card boss-card"><span class="challenge-symbol">♜</span><h3>Unit boss battle</h3><p>A longer challenge to check your mastery of a unit.</p><select id="bossUnit" aria-label="Choose boss battle unit"></select><button class="secondary-button" id="startBoss">Challenge boss →</button></article>
+          <article class="challenge-card"><span class="challenge-symbol">◎</span><h3>Final mock test</h3><p>A mixed test covering all five units.</p><button class="secondary-button" id="startMock">Begin mock test →</button></article>
+        </div>
+        <div class="quiz-panel panel" id="quizPanel">
+          <div class="quiz-top"><span id="quizLabel">UNIT QUIZ</span><span id="quizProgress">0 / 0</span></div>
+          <div class="progress-track"><div id="quizBar"></div></div>
+          <h3 id="questionText">Your question will appear here.</h3>
+          <div class="answer-list" id="answerList"></div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <div class="quiz-controls"><button class="secondary-button" id="quitQuiz">Exit</button><button class="primary-button" id="nextQuestion" disabled>Next question →</button></div>
+        </div>
+        <div class="panel mistakes-panel">
+          <div class="panel-heading"><div><span class="eyebrow">PERSONALISED REVISION</span><h3>Your weak areas</h3></div><span class="soft-icon">↗</span></div>
+          <p class="muted">Questions answered incorrectly are collected here. Retry them to strengthen your understanding.</p>
+          <div id="mistakesList"></div>
+          <button class="secondary-button" id="retryMistakes">Retry mistakes →</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-mindmaps">
+        <div class="section-heading"><div><span class="eyebrow">SEE THE CONNECTIONS</span><h2>Interactive mind maps</h2><p class="muted">Explore the main ideas and how they connect.</p></div></div>
+        <div class="mindmap-tabs" id="mindmapTabs"></div>
+        <div class="mindmap-canvas" id="mindmapCanvas"></div>
+      </section>
+
+      <section class="view" id="view-doubts">
+        <div class="section-heading"><div><span class="eyebrow">GET UNSTUCK</span><h2>Doubt desk</h2><p class="muted">Search the handbook notes offline, or use the optional online assistant.</p></div></div>
+        <div class="doubt-box panel">
+          <label for="doubtInput">What are you trying to understand?</label>
+          <div class="search-row"><input id="doubtInput" placeholder="e.g. Explain ordinal and nominal data"><button class="primary-button" id="searchDoubt">Search</button></div>
+          <div class="doubt-results" id="doubtResults"></div>
+          <div class="online-ask">
+            <div><strong>Online AI explanation</strong><p class="muted">Requires your optional Vercel API endpoint and internet connection.</p></div>
+            <button class="secondary-button" id="askOnline">Ask online ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-achievements">
+        <div class="section-heading"><div><span class="eyebrow">LITTLE WINS ADD UP</span><h2>Achievements</h2><p class="muted">Earn badges by studying, practising and staying consistent.</p></div></div>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </section>
+
+      <section class="view" id="view-focus">
+        <div class="section-heading"><div><span class="eyebrow">MAKE SPACE TO LEARN</span><h2>Focus room</h2><p class="muted">A simple Pomodoro timer. Your focus sessions are saved locally.</p></div></div>
+        <div class="focus-layout">
+          <div class="focus-clock panel">
+            <div class="timer-mode"><button class="active" data-minutes="25">Focus</button><button data-minutes="5">Short break</button><button data-minutes="15">Long break</button></div>
+            <div class="clock-face"><span id="timerDisplay">25:00</span><small id="timerStatus">READY WHEN YOU ARE</small></div>
+            <div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="secondary-button" id="timerReset">Reset</button></div>
+          </div>
+          <div class="panel focus-info"><span class="eyebrow">YOUR SESSION</span><h3>Small, consistent sessions.</h3><p>Choose one topic, put away distractions and focus until the timer ends. Take a break between sessions.</p><div class="focus-total"><strong id="focusTotal">0</strong><span>minutes focused so far</span></div></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">AI STUDENT HANDBOOK XI · REVISION STUDIO <span>Made for curious minds.</span></footer>
+    </main>
+  </div>
+
+  <div class="audio-player" id="audioPlayer">
+    <div class="audio-main">
+      <span class="audio-dot"></span>
+      <div class="audio-now"><strong id="audioStatus">Read aloud</strong><small id="audioDetail">Select a paragraph to begin</small></div>
+    </div>
+    <div class="audio-controls">
+      <button id="audioPrev" title="Previous paragraph">|◀</button>
+      <button id="audioPlay" title="Play or pause">▶</button>
+      <button id="audioStop" title="Stop">■</button>
+      <button id="audioNext" title="Next paragraph">▶|</button>
+    </div>
+    <div class="audio-settings">
+      <select id="voiceSelect" aria-label="Choose voice"><option>Loading voices…</option></select>
+      <label>Speed <input type="range" id="speechRate" min="0.7" max="1.3" step="0.1" value="1"></label>
+      <button id="audioClose" title="Hide player">×</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
