@@ -1,90 +1,86 @@
-export default async function handler(request, response) {
-  if (request.method !== "POST") {
-    return response.status(405).json({ error: "Method not allowed" });
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   const apiKey = process.env.OPENAI_API_KEY;
-  const model = process.env.OPENAI_MODEL || "gpt-6.2-astra";
+  const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
 
   if (!apiKey) {
-    return response.status(500).json({
-      error: "OPENAI_API_KEY is not configured."
+    return res.status(503).json({
+      error: "Online AI is not configured. Use offline doubt search instead."
+    });
+  }
+
+  const question = String(req.body?.question || "").trim();
+
+  if (!question) {
+    return res.status(400).json({
+      error: "Please provide a question."
+    });
+  }
+
+  if (question.length > 3000) {
+    return res.status(400).json({
+      error: "Question is too long."
     });
   }
 
   try {
-    const { question, chapter, topic, context } = request.body || {};
-
-    if (!question || !context) {
-      return response.status(400).json({
-        error: "A question and textbook context are required."
-      });
-    }
-
-    if (question.length > 1500 || context.length > 18000) {
-      return response.status(400).json({
-        error: "The question or textbook context is too long."
-      });
-    }
-
-    const instructions = `
-You are a friendly Class XI Artificial Intelligence textbook tutor.
-
-STRICT SOURCE RULES:
-- Use the supplied AI Student Handbook passages as the primary source.
-- Do not invent facts and do not claim the textbook says something it does not.
-- If the supplied passage does not answer the question, say so clearly.
-- Distinguish textbook content from any extra explanation.
-- Explain difficult concepts in simple student-friendly language.
-- Use a short example when it helps.
-- For code questions, explain the code line by line when useful.
-- End with a short exam-ready answer if the question is academic.
-- Keep the answer structured and concise.
-- Never fabricate page numbers.
-`;
-
-    const input = `
-UNIT: ${chapter}
-TOPIC: ${topic}
-
-STUDENT QUESTION:
-${question}
-
-RELEVANT TEXTBOOK PASSAGES:
-${context}
-
-Answer the student's question using the source rules.
-`;
-
-    const result = await fetch("https://api.openai.com/v1/responses", {
+    const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
+        "Authorization": `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
         model,
-        instructions,
-        input,
-        max_output_tokens: 900
+        instructions: [
+          "You are a friendly Class XI Artificial Intelligence tutor.",
+          "Explain concepts at a school-student level.",
+          "Use clear headings and short examples.",
+          "The student's syllabus is based on the CBSE AI Student Handbook for Class XI.",
+          "Do not pretend that an answer is directly quoted from the handbook unless it is.",
+          "If a question is outside the syllabus, clearly say so."
+        ].join(" "),
+        input: question,
+        max_output_tokens: 700
       })
     });
 
-    const data = await result.json();
+    const data = await response.json();
 
-    if (!result.ok) {
-      return response.status(result.status).json({
-        error: data.error?.message || "The AI service returned an error."
+    if (!response.ok) {
+      console.error("OpenAI API error:", data);
+      return res.status(502).json({
+        error: "The online assistant could not answer right now."
       });
     }
 
-    return response.status(200).json({
-      answer: data.output_text || "I couldn't generate an answer. Please try again."
-    });
+    let answer = data.output_text || "";
 
+    if (!answer && Array.isArray(data.output)) {
+      answer = data.output
+        .flatMap(item => item.content || [])
+        .filter(item => item.type === "output_text")
+        .map(item => item.text)
+        .join("\n");
+    }
+
+    if (!answer) {
+      return res.status(502).json({
+        error: "The assistant returned an empty answer."
+      });
+    }
+
+    return res.status(200).json({ answer });
   } catch (error) {
-    return response.status(500).json({
-      error: "Unable to process the doubt right now."
+    console.error("Online doubt assistant error:", error);
+
+    return res.status(500).json({
+      error: "An unexpected error occurred."
     });
   }
 }
