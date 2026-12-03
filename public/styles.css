@@ -246,3 +246,61 @@ body.audio-hidden .audio-player { display: none; }
   .print-unit { break-before: page; }
   .print-unit:first-child { break-before: auto; }
 }
+.notes-panel pre {
+  background: #29243a;
+  color: #f3edf9;
+  padding: 17px;
+  border-radius: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font: 11px/1.7 monospace;
+  margin: 14px 0;
+  break-inside: avoid;
+}
+
+.notes-panel code {
+  font-family: monospace;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0 25px;
+}
+
+.notes-panel .note-section {
+  margin-bottom: 24px;
+}
+
+.notes-panel .note-section h3 {
+  break-after: avoid;
+}
+
+.notes-panel .note-section p {
+  margin: 9px 0;
+}
+
+.notes-panel .speakable:hover {
+  background: #f8f5fc;
+  border-radius: 5px;
+}
+
+@media print {
+  .notes-panel pre {
+    background: #f3f3f3 !important;
+    color: #222 !important;
+    border: 1px solid #ddd;
+    white-space: pre-wrap;
+    print-color-adjust: exact;
+  }
+
+  .notes-panel .note-section {
+    break-inside: avoid;
+  }
+}
