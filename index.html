@@ -1,0 +1,3376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence | Class XI Revision</title>
+
+<style>
+:root {
+  --cream:#f7f3eb;
+  --paper:#fffdf8;
+  --ink:#343b46;
+  --muted:#777b86;
+  --pink:#d8a6b9;
+  --pink-light:#f2dfe7;
+  --blue:#9bbbd5;
+  --blue-light:#e2edf5;
+  --lav:#c7b9d9;
+  --lav-light:#eee8f5;
+  --border:#ded9d1;
+  --dark:#35465b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;
+  line-height:1.65;
+}
+
+header {
+  background:linear-gradient(120deg,#e8d5df,#dce8f1,#eee5ed);
+  padding:55px 25px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+
+header .eyebrow {
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+  color:#596579;
+}
+
+header h1 {
+  font-size:clamp(32px,6vw,54px);
+  line-height:1.1;
+  margin:15px 0 10px;
+  color:#34465b;
+  letter-spacing:1px;
+}
+
+header p {margin:5px;color:#566071}
+
+header .sub {
+  margin-top:22px;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#fffdf8ed;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:10px;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--dark);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:6px 13px;
+  font-size:12px;
+}
+
+nav a:hover {background:var(--blue-light)}
+
+.actions {
+  text-align:center;
+  padding:18px;
+}
+
+button {
+  border:0;
+  padding:11px 21px;
+  border-radius:7px;
+  background:var(--dark);
+  color:white;
+  font-size:13px;
+  cursor:pointer;
+  margin:4px;
+}
+
+button.secondary {
+  background:var(--pink-light);
+  color:#594452;
+}
+
+.container {
+  max-width:1000px;
+  margin:auto;
+  padding:25px 20px 70px;
+}
+
+.chapter {
+  margin:35px 0 65px;
+}
+
+.chapter-heading {
+  padding:25px;
+  border-radius:12px;
+  background:linear-gradient(110deg,var(--pink-light),var(--blue-light));
+  margin-bottom:25px;
+  border:1px solid var(--border);
+}
+
+.chapter-heading .number {
+  font-size:11px;
+  letter-spacing:3px;
+  color:#68758a;
+  text-transform:uppercase;
+}
+
+.chapter-heading h2 {
+  margin:5px 0;
+  font-size:29px;
+  color:#34465b;
+  line-height:1.25;
+}
+
+.chapter-heading p {margin:5px 0;color:#667080}
+
+h3 {
+  font-size:19px;
+  color:#46566c;
+  border-bottom:2px solid var(--pink-light);
+  padding-bottom:7px;
+  margin-top:34px;
+}
+
+h4 {
+  font-size:15px;
+  color:#67566b;
+  margin:20px 0 7px;
+}
+
+p {margin:8px 0}
+
+ul,ol {padding-left:23px}
+li {margin:4px 0}
+
+.card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:17px 19px;
+  margin:13px 0;
+  break-inside:avoid;
+}
+
+.definition {
+  background:#edf2f6;
+  border-left:4px solid var(--blue);
+}
+
+.important {
+  background:#f6eaf0;
+  border-left:4px solid var(--pink);
+}
+
+.remember {
+  background:#f0ebf6;
+  border-left:4px solid var(--lav);
+}
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.tag {
+  display:inline-block;
+  font-size:10px;
+  letter-spacing:1px;
+  padding:3px 8px;
+  border-radius:12px;
+  background:var(--blue-light);
+  color:#425b72;
+  margin-bottom:7px;
+  text-transform:uppercase;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  margin:14px 0;
+  background:var(--paper);
+  font-size:12.5px;
+  break-inside:avoid;
+}
+
+th,td {
+  border:1px solid #d9d5d0;
+  padding:9px 10px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th {
+  background:#e8e4eb;
+  color:#465367;
+}
+
+tr:nth-child(even) td {background:#faf8f5}
+
+pre {
+  background:#303a48;
+  color:#f4f0eb;
+  padding:17px;
+  border-radius:8px;
+  overflow-x:auto;
+  font-size:12px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  break-inside:avoid;
+}
+
+code {font-family:Consolas,monospace}
+
+.flow {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+
+.flow span {
+  background:var(--blue-light);
+  border:1px solid #c5d7e5;
+  border-radius:7px;
+  padding:10px 13px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.flow b {color:#9b7890}
+
+.mindmap {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-top:20px;
+  background:linear-gradient(140deg,#fffdf8,#f4edf2);
+  break-inside:avoid;
+}
+
+.mindmap h3 {
+  border:0;
+  text-align:center;
+  margin:0 0 17px;
+}
+
+.map-root {
+  text-align:center;
+  background:var(--dark);
+  color:white;
+  font-weight:bold;
+  padding:13px;
+  max-width:300px;
+  margin:0 auto 20px;
+  border-radius:9px;
+}
+
+.map-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.map-branch {
+  padding:12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+}
+
+.map-branch strong {
+  display:block;
+  color:#765d76;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.map-branch:nth-child(2n) {background:#f0f5f8}
+.map-branch:nth-child(3n) {background:#f8edf2}
+
+.map-branch ul {padding-left:17px;margin:5px 0}
+
+.revision {
+  background:#fffdf8;
+  border:2px solid #c9bacb;
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+  break-inside:avoid;
+}
+
+.revision h3 {
+  text-align:center;
+  border:0;
+  margin-top:0;
+}
+
+.revision-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.revision-grid div {
+  background:#f4f0f2;
+  border-radius:7px;
+  padding:11px;
+  font-size:12px;
+}
+
+.revision-grid strong {
+  color:#566c83;
+  display:block;
+  margin-bottom:4px;
+}
+
+.page-break {margin-top:40px}
+
+footer {
+  text-align:center;
+  background:linear-gradient(110deg,#e8d5df,#dce8f1);
+  padding:30px;
+  color:#536075;
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  .container {padding:15px 12px}
+  .map-grid,.revision-grid {grid-template-columns:1fr}
+  header {padding:38px 15px}
+  table {font-size:11px}
+  th,td {padding:7px}
+}
+
+@page {
+  size:A4;
+  margin:14mm;
+}
+
+@media print {
+  body {background:white;font-size:10.5px;line-height:1.48}
+  header {padding:22px;background:#e8e4eb !important}
+  nav,.actions {display:none !important}
+  .container {max-width:none;padding:0}
+  .chapter {margin:0 0 20px}
+  .chapter-heading {padding:15px;background:#eee8f0 !important}
+  .chapter-heading h2 {font-size:23px}
+  h3 {font-size:15px;margin-top:22px}
+  h4 {font-size:12px}
+  .card {padding:10px;margin:8px 0}
+  pre {font-size:9px;white-space:pre-wrap;overflow:visible}
+  table {font-size:9px}
+  th,td {padding:5px}
+  .mindmap,.revision {break-before:page}
+  .page-break {break-before:page}
+  .chapter-heading {break-after:avoid}
+  footer {background:#eee8f0 !important}
+  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">CBSE • CLASS XI • SUBJECT CODE 843</div>
+  <h1>ARTIFICIAL<br>INTELLIGENCE</h1>
+  <p>Complete Examination Revision Handbook</p>
+  <p class="sub">CHAPTERS 01 — 05 | NOTES • CODE • FLOWCHARTS • MIND MAPS</p>
+</header>
+
+<nav>
+  <a href="#ch1">Chapter 1</a>
+  <a href="#ch2">Chapter 2</a>
+  <a href="#ch3">Chapter 3</a>
+  <a href="#ch4">Chapter 4</a>
+  <a href="#ch5">Chapter 5</a>
+  <a href="#master">Final Revision</a>
+</nav>
+
+<div class="actions">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+</div>
+
+<main class="container">
+
+<!-- ================================================= -->
+<!-- CHAPTER 1 -->
+<!-- ================================================= -->
+
+<section class="chapter" id="ch1">
+
+<div class="chapter-heading">
+  <div class="number">Chapter 01 • Handbook Unit 1</div>
+  <h2>Introduction: AI for Everyone</h2>
+  <p>Understanding Artificial Intelligence, its evolution, domains, terminology and applications.</p>
+</div>
+
+<h3>1. What is Artificial Intelligence?</h3>
+
+<div class="card definition">
+  <strong>Artificial Intelligence (AI):</strong>
+  Artificial Intelligence refers to the ability of a machine to learn patterns and make predictions.
+</div>
+
+AI is a field combining computer science and robust datasets to enable problem-solving. It allows machines to perform tasks that ordinarily require human intelligence.
+
+AI does not necessarily replace human decisions; it can add value to human judgement.
+
+**Examples of AI:**
+- Understanding language: Siri, Alexa and chatbots.
+- Recognising images: Identifying animals and objects in photographs.
+- Making predictions: Weather forecasting and recommendations.
+- Playing games: Chess and video-game systems.
+- Driving cars: Autonomous vehicles that sense roads and make decisions.
+
+<h4>What is NOT AI?</h4>
+
+| System | Why it is not AI |
+|---|---|
+| Traditional rule-based systems | Follow fixed rules without learning |
+| Simple automation | Performs predefined tasks |
+| Mechanical devices | Work according to physical principles |
+| Fixed-function hardware | Performs fixed operations |
+| Non-interactive systems | Do not adapt to new information |
+| Basic sensors | Collect information but do not analyse it |
+
+**Important distinction:** A machine is not automatically AI just because it is electronic or automatic. AI involves learning patterns, adapting or making predictions from data.
+
+<h3>2. Evolution of AI</h3>
+
+| Year / Period | Development |
+|---|---|
+| 1950 | Alan Turing published *Computing Machinery and Intelligence* and proposed the Imitation Game, later called the Turing Test. |
+| 1956 | Dartmouth Conference; John McCarthy coined the term Artificial Intelligence. |
+| 1960–1970 | Expert systems, early neural networks and symbolic reasoning developed. |
+| 1980–1990 | Mixed optimism and scepticism; AI winter occurred. |
+| 21st century | Resurgence due to computing power, data availability and algorithmic improvements. Deep learning and reinforcement learning advanced. |
+
+<div class="card important">
+  **Remember:**
+  - Alan Turing: Turing Test / Imitation Game.
+  - John McCarthy: Father of AI; coined the term AI in 1956.
+  - AI Winter: Period of reduced interest and progress in AI research.
+</div>
+
+<h3>3. Types of AI</h3>
+
+Computer scientists identify three levels of AI based on predicted growth in their ability to analyse information and make predictions.
+
+<div class="card">
+  <h4>1. Narrow AI</h4>
+  - Designed for a specific task.
+  - Cannot independently understand everything outside its assigned task.
+  - Examples: Siri, recommendation systems and voice-based shopping.
+
+  <h4>2. Broad AI</h4>
+  - More versatile than Narrow AI.
+  - Handles a wider range of related tasks.
+  - Often used in businesses for specific processes requiring domain-specific knowledge.
+
+  <h4>3. General AI</h4>
+  - Refers to machines capable of performing any intellectual task a human can.
+  - Would possess much broader abilities than current narrow systems.
+  - General AI is not currently achieved.
+
+  <h4>Artificial Superintelligence (ASI)</h4>
+  A hypothetical advanced form of intelligence that could surpass human intelligence. It is a possible future development, not a present capability.
+</div>
+
+<h3>4. Types of Data</h3>
+
+Data consists of facts, statistics, opinions or any information recorded in some format.
+
+**Three classifications:**
+
+| Structured | Semi-structured | Unstructured |
+|---|---|---|
+| Organised in rows and columns | Partially organised using metadata | No fixed organisation |
+| Easy to analyse using conventional tools | Some organisation exists | More difficult to analyse |
+| Tables, dates, addresses, stock prices | Social media content with hashtags | Images, videos, comments, text documents |
+
+<h3>5. Domains of AI</h3>
+
+AI domains are classified according to the type of data input they handle.
+
+<h4>A. Statistical Data</h4>
+
+Works with numerical, categorical and alphanumeric information.
+
+- Collects and analyses large datasets.
+- Identifies patterns and insights.
+- Uses statistical methods, machine learning and data visualisation.
+
+**Applications:**
+- Google Maps history.
+- Search recommendations.
+- Amazon personalised recommendations.
+- Social media activity analysis.
+- Fraud detection and stock prediction.
+
+<h4>B. Natural Language Processing (NLP)</h4>
+
+NLP enables computers to understand, interpret and generate human language through text and speech.
+
+**Applications:**
+- Language translation.
+- Sentiment analysis.
+- Text summarisation.
+- Speech recognition.
+- Chatbots and virtual assistants.
+
+**Three important terms:**
+
+| Term | Meaning |
+|---|---|
+| NLP | Broad field of interaction between computers and human language |
+| NLU | Understands meaning, intent, context and sentiment |
+| NLG | Generates human-readable text or speech |
+
+<div class="flow">
+  <span>NLP</span><b>→</b>
+  <span>NLU<br>Understand</span><b>+</b>
+  <span>NLG<br>Generate</span>
+</div>
+
+**Easy way to remember:** NLP is the umbrella, NLU understands, NLG generates.
+
+<h4>C. Computer Vision</h4>
+
+Computer Vision enables computers to interpret and understand visual information from images and videos.
+
+**Applications:**
+- Object detection.
+- Image classification.
+- Facial recognition.
+- Scene understanding.
+- Autonomous vehicles.
+- Medical imaging.
+- Augmented reality.
+
+**Pixels:** A digital image is a grid of tiny coloured dots called pixels. Each pixel contains colour and intensity information.
+
+**Resolution:** Expressed as width × height in pixels.
+
+Example: 1920 × 1080 means 1920 horizontal pixels and 1080 vertical pixels.
+
+Higher resolution generally provides more visual detail.
+
+<div class="card remember">
+  **Domain identification trick**
+
+  - Numbers, patterns and recommendations → Statistical Data.
+  - Words, speech and meaning → NLP.
+  - Images, photographs and videos → Computer Vision.
+</div>
+
+<h3>6. AI Terminologies</h3>
+
+<div class="card definition">
+  **Machine Learning (ML):** A subset of AI that develops algorithms and models enabling computers to learn from data and make predictions or decisions without being explicitly programmed.
+</div>
+
+<div class="card definition">
+  **Deep Learning (DL):** An AI function inspired by the working of the human brain, using multiple levels of calculations to process data and create patterns for decision-making.
+</div>
+
+<div class="card definition">
+  **Artificial Neural Networks (ANNs):** Networks inspired by biological neurons, consisting of interconnected nodes organised into layers.
+</div>
+
+<h4>Neural Network Structure</h4>
+
+<div class="flow">
+  <span>Input Layer</span><b>→</b>
+  <span>Hidden Layer(s)</span><b>→</b>
+  <span>Output Layer</span>
+</div>
+
+- Input layer receives data.
+- Hidden layers process information.
+- Output layer produces the result.
+- A node activates when its output exceeds a specified threshold.
+- Otherwise, data is not passed to the next layer.
+- A neural network with more than three total layers, including input and output, is called a Deep Neural Network.
+
+<h4>AI vs ML vs DL</h4>
+
+<div class="card">
+  <strong>Relationship:</strong>
+  <div class="flow">
+    <span>Artificial Intelligence</span><b>⊃</b>
+    <span>Machine Learning</span><b>⊃</b>
+    <span>Deep Learning</span>
+  </div>
+  AI is the broad field. ML is a subset of AI. DL is a subset of ML.
+</div>
+
+<h4>Machine Learning vs Deep Learning</h4>
+
+| Machine Learning | Deep Learning |
+|---|---|
+| Can work with smaller datasets | Usually requires large datasets |
+| Can work on lower-end machines | Often requires high-end computing |
+| Tasks may be divided into subtasks | Learns representations and solves problems end-to-end |
+| Generally takes less time to train | Generally takes longer to train |
+| Testing time may increase | Testing may take less time in the comparison given by the handbook |
+
+<h3>7. Types of Machine Learning</h3>
+
+<h4>A. Supervised Learning</h4>
+
+- Learns from labelled data.
+- Input is accompanied by the correct output.
+- Learns a mapping between input and output.
+- Predicts results for unseen data.
+
+**Examples of algorithms:**
+- Linear Regression.
+- Logistic Regression.
+- Decision Trees.
+- Support Vector Machines (SVM).
+- Neural Networks.
+
+Example: Giving a computer labelled pictures of cats and dogs so that it learns to classify new pictures.
+
+<h4>B. Unsupervised Learning</h4>
+
+- Learns from unlabelled data.
+- No correct output is provided.
+- Finds hidden patterns, groups, relationships and anomalies.
+
+**Algorithms:**
+- K-means Clustering.
+- Hierarchical Clustering.
+- Principal Component Analysis (PCA).
+- Autoencoders.
+
+Example: Grouping customers according to their purchasing patterns without predefined categories.
+
+<h4>C. Reinforcement Learning</h4>
+
+<div class="flow">
+  <span>Agent</span><b>→</b>
+  <span>Action</span><b>→</b>
+  <span>Environment</span><b>→</b>
+  <span>Reward / Penalty</span>
+</div>
+
+- An agent interacts with an environment.
+- Learns through trial and error.
+- Receives rewards or penalties.
+- Develops a strategy to maximise cumulative rewards.
+
+**Applications:** Games, robot control and financial portfolio management.
+
+**Algorithms:** Q-learning, Deep Q-Networks (DQN), policy gradients and actor-critic methods.
+
+<h4>Comparison</h4>
+
+| Supervised | Unsupervised | Reinforcement |
+|---|---|---|
+| Labelled data | Unlabelled data | Rewards and penalties |
+| Correct output provided | No correct output | Feedback from environment |
+| Learns input-output mapping | Discovers hidden structure | Learns a policy |
+| Classification and regression | Clustering and association | Sequential decisions |
+
+<h3>8. Benefits and Limitations of AI</h3>
+
+**Benefits**
+
+1. Increased efficiency and productivity: Automates tasks and analyses data faster.
+2. Improved decision-making: Finds patterns in large datasets.
+3. Enhanced innovation and creativity: Generates ideas and automates repetitive work.
+4. Progress in science and healthcare: Supports drug discovery, diagnosis and personalised medicine.
+
+**Limitations**
+
+1. Job displacement: Automation may replace some traditional jobs.
+2. Ethical considerations: Bias, surveillance and misuse.
+3. Lack of explainability: Complex systems may not clearly explain their decisions.
+4. Data privacy and security: Large-scale data collection creates privacy and security risks.
+
+<h3>9. Chapter 1: Exam Preparation</h3>
+
+- Define AI, ML and DL.
+- Explain the evolution of AI.
+- Differentiate Narrow, Broad and General AI.
+- Explain structured, semi-structured and unstructured data.
+- Differentiate NLP, NLU and NLG.
+- Explain Computer Vision and pixels.
+- Draw and label a neural network.
+- Differentiate supervised, unsupervised and reinforcement learning.
+- Write benefits and limitations of AI.
+
+<div class="mindmap">
+  <h3>CHAPTER 1 — COMPLETE MIND MAP</h3>
+  <div class="map-root">ARTIFICIAL INTELLIGENCE</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>1. Meaning & Evolution</strong>
+      AI = learns patterns and predicts
+      <ul>
+        <li>1950: Turing Test</li>
+        <li>1956: Dartmouth / McCarthy</li>
+        <li>AI Winter</li>
+        <li>21st-century revival</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>2. Types of AI</strong>
+      <ul>
+        <li>Narrow: specific task</li>
+        <li>Broad: related tasks</li>
+        <li>General: human-level range</li>
+        <li>ASI: hypothetical future</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>3. Data Types</strong>
+      <ul>
+        <li>Structured: tables</li>
+        <li>Semi-structured: metadata</li>
+        <li>Unstructured: images, text</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>4. AI Domains</strong>
+      <ul>
+        <li>Statistical: numerical data</li>
+        <li>NLP: text and speech</li>
+        <li>Computer Vision: images/videos</li>
+        <li>NLU understands; NLG generates</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>5. Terminology</strong>
+      <ul>
+        <li>AI ⊃ ML ⊃ DL</li>
+        <li>ANN = interconnected nodes</li>
+        <li>Input → Hidden → Output</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>6. Machine Learning</strong>
+      <ul>
+        <li>Supervised = labelled</li>
+        <li>Unsupervised = unlabelled</li>
+        <li>Reinforcement = reward/penalty</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>7. Benefits</strong>
+      <ul>
+        <li>Efficiency</li>
+        <li>Better decisions</li>
+        <li>Innovation</li>
+        <li>Healthcare progress</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>8. Limitations</strong>
+      <ul>
+        <li>Job displacement</li>
+        <li>Ethical issues</li>
+        <li>Explainability</li>
+        <li>Privacy and security</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="revision">
+  <h3>CHAPTER 1 — ONE-LOOK REVISION</h3>
+  <div class="revision-grid">
+    <div><strong>AI</strong>Ability of a machine to learn patterns and make predictions.</div>
+    <div><strong>1950 / 1956</strong>Turing Test / Dartmouth Conference.</div>
+    <div><strong>AI hierarchy</strong>AI → ML → DL.</div>
+    <div><strong>AI domains</strong>Statistical Data, NLP, Computer Vision.</div>
+    <div><strong>Data</strong>Structured, Semi-structured, Unstructured.</div>
+    <div><strong>Neural network</strong>Input → Hidden → Output.</div>
+    <div><strong>ML types</strong>Supervised, Unsupervised, Reinforcement.</div>
+    <div><strong>Limitations</strong>Jobs, Ethics, Explainability, Privacy.</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- CHAPTER 2 -->
+<!-- ================================================= -->
+
+<section class="chapter" id="ch2">
+
+<div class="chapter-heading">
+  <div class="number">Chapter 02 • Handbook Unit 2</div>
+  <h2>Unlocking Your Future in AI</h2>
+  <p>Careers, professional roles, required skills, tools and industry opportunities.</p>
+</div>
+
+<h3>1. The Global Demand for AI Professionals</h3>
+
+AI has become part of daily life, from streaming recommendations to autonomous vehicles.
+
+The demand for AI professionals is increasing because of:
+
+- Rapid technological advancement.
+- Increasing integration of AI into industries.
+- Need to streamline operations.
+- Improved customer experiences.
+- Growing use of machine learning, robotics, NLP and data analytics.
+
+AI may replace certain traditional roles through automation, but it also creates new career opportunities.
+
+<h3>2. Common Job Roles in AI</h3>
+
+<div class="card">
+  <h4>1. Machine Learning Engineer</h4>
+  Develops scalable machine learning models using programming frameworks and big data tools. Requires mathematical knowledge and ML/DL expertise.
+
+  <h4>2. Data Scientist</h4>
+  Analyses large datasets using machine learning and predictive analytics to extract useful insights and support decisions.
+
+  <h4>3. Business Intelligence Developer</h4>
+  Designs, models and maintains datasets to analyse business trends and improve organisational efficiency.
+
+  <h4>4. Robotics Engineer</h4>
+  Designs and maintains AI-powered robots and mechanical devices. Requires programming, robotics, mechanical and electrical engineering.
+
+  <h4>5. Software Engineer</h4>
+  Builds and maintains software products for AI applications.
+
+  <h4>6. NLP Engineer</h4>
+  Works on human language processing, voice assistants, speech recognition and document processing.
+
+  <h4>7. Computer Vision Engineer</h4>
+  Develops algorithms that interpret images and videos.
+
+  <h4>8. AI Ethicist</h4>
+  Ensures responsible AI development by addressing fairness, transparency and accountability.
+
+  <h4>9. AI Consultant</h4>
+  Advises organisations about integrating AI into business processes and solving problems.
+</div>
+
+<h3>3. Essential Skills for AI Careers</h3>
+
+<h4>Technical Skills</h4>
+
+1. Knowledge of neural networks, ML and DL.
+2. Big data technologies and data analysis.
+3. Frameworks and libraries such as TensorFlow, SciPy and NumPy.
+4. Programming languages: Python, R, Java and C++.
+5. Mathematics: Linear algebra, probability and statistics.
+6. Signal processing.
+
+<h4>Soft Skills</h4>
+
+1. Effective communication.
+2. Teamwork and collaboration.
+3. Problem-solving.
+4. Decision-making and analytical thinking.
+5. Time management and organisation.
+6. Business intelligence and critical thinking.
+
+<div class="card important">
+  **Technical skills** help build AI solutions.
+
+  **Soft skills** help communicate, collaborate, organise and solve real-world problems.
+</div>
+
+<h3>4. Your Professional Toolkit</h3>
+
+| Tool / Language | Main purpose |
+|---|---|
+| Python | Advanced computing and scientific computation |
+| R | Data collection, organisation and statistical analysis |
+| Java | Intelligence programming, neural networks and ML |
+| C++ | Procedural programming, flexibility and hardware manipulation |
+| TensorFlow | Open-source machine learning platform |
+| SciPy | Scientific computing |
+| NumPy | Mathematical and numerical operations |
+
+<h3>5. Opportunities Across Industries</h3>
+
+| Industry | Employment opportunities | Example AI roles |
+|---|---|---|
+| Automobile | Design, manufacturing and sales | Autonomous Vehicle Engineer, Simulation Engineer, Robotics Engineer |
+| Agriculture | Crop monitoring and yield optimisation | Precision Agriculture Specialist, Crop Yield Analyst |
+| Retail | Inventory, sales and customer experience | Inventory Specialist, Sales Forecasting Analyst |
+| Media | Visual effects and content creation | VFX Artist, Content Creator, Audience Analyst |
+| Information Technology | AI algorithms and infrastructure | ML Engineer, AI Software Developer |
+| Healthcare | Medical imaging and drug discovery | Medical Imaging Analyst, Virtual Nurse Assistant |
+| Finance | Fraud detection and risk management | Quantitative Analyst, Fraud Detection Analyst |
+| Government | Surveillance and predictive applications | National Security Analyst |
+
+<h4>Industry and School Subjects</h4>
+
+| Industry | Relevant school subjects |
+|---|---|
+| Automobile | Mathematics, Physics, Computer Science / AI |
+| Agriculture | Biology, Mathematics, Computer Science / AI |
+| Retail | Business Studies, Mathematics, Computer Science / AI |
+| Media | Fine Arts, Media Studies, Computer Science / AI |
+| IT | Computer Science / AI, Mathematics, Physics |
+| Healthcare | Biology, Chemistry, Computer Science / AI |
+| Finance | Economics, Mathematics, Computer Science / AI |
+
+<h3>6. Resources for Learning AI</h3>
+
+**Information and communities:**
+- KDnuggets – Data science, AI, analytics, tutorials and webinars.
+- Data Science Central – Community and resources for data practitioners.
+- Datanami – News and emerging trends in big data.
+
+**Free learning opportunities listed in the handbook:**
+- IBM SkillsBuild.
+- Kaggle.
+- Udemy.
+- freeCodeCamp.
+- DataCamp.
+- W3Schools.
+- Codecademy.
+
+**Higher education examples:**
+- IIT Madras – BS in Data Science and Applications.
+- AICTE – Digital Skilling.
+- B.Tech programmes in AI, ML, Data Science, Robotics and Computer Science.
+
+<h3>7. Chapter 2: Exam Preparation</h3>
+
+Focus on:
+- All nine job roles and their responsibilities.
+- Difference between technical and soft skills.
+- Programming languages and AI tools.
+- Applications of AI in different industries.
+- Industry-specific job roles.
+- Resources for continued learning.
+
+<div class="mindmap">
+  <h3>CHAPTER 2 — COMPLETE MIND MAP</h3>
+  <div class="map-root">FUTURE IN ARTIFICIAL INTELLIGENCE</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>1. Global Demand</strong>
+      <ul>
+        <li>Technology growth</li>
+        <li>Automation</li>
+        <li>New career paths</li>
+        <li>Industry integration</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>2. Job Roles</strong>
+      <ul>
+        <li>ML Engineer</li>
+        <li>Data Scientist</li>
+        <li>BI Developer</li>
+        <li>Robotics Engineer</li>
+        <li>Software Engineer</li>
+        <li>NLP / Vision Engineer</li>
+        <li>AI Ethicist / Consultant</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>3. Technical Skills</strong>
+      <ul>
+        <li>ML, DL, neural networks</li>
+        <li>Big data</li>
+        <li>Mathematics and statistics</li>
+        <li>Python, R, Java, C++</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>4. Soft Skills</strong>
+      <ul>
+        <li>Communication</li>
+        <li>Teamwork</li>
+        <li>Problem-solving</li>
+        <li>Critical thinking</li>
+        <li>Time management</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>5. Tools</strong>
+      <ul>
+        <li>Python and R</li>
+        <li>Java and C++</li>
+        <li>TensorFlow</li>
+        <li>NumPy and SciPy</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>6. Industries</strong>
+      <ul>
+        <li>Automobile</li>
+        <li>Agriculture</li>
+        <li>Retail and Media</li>
+        <li>IT and Healthcare</li>
+        <li>Finance and Government</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>7. Learning</strong>
+      <ul>
+        <li>Kaggle</li>
+        <li>IBM SkillsBuild</li>
+        <li>W3Schools</li>
+        <li>DataCamp</li>
+        <li>freeCodeCamp</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="revision">
+  <h3>CHAPTER 2 — ONE-LOOK REVISION</h3>
+  <div class="revision-grid">
+    <div><strong>Why AI careers?</strong>Growing demand, automation and new specialisations.</div>
+    <div><strong>Key roles</strong>ML Engineer, Data Scientist, BI Developer, Robotics Engineer, Software Engineer, NLP Engineer, CV Engineer, AI Ethicist, Consultant.</div>
+    <div><strong>Technical</strong>ML, DL, mathematics, big data, programming.</div>
+    <div><strong>Soft skills</strong>Communication, teamwork, critical thinking, time management.</div>
+    <div><strong>Languages</strong>Python, R, Java, C++.</div>
+    <div><strong>Libraries/tools</strong>TensorFlow, SciPy, NumPy.</div>
+    <div><strong>Industries</strong>Automobile, agriculture, retail, media, IT, healthcare, finance, government.</div>
+    <div><strong>Learning</strong>Kaggle, IBM SkillsBuild, W3Schools, DataCamp.</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- CHAPTER 3 -->
+<!-- ================================================= -->
+
+<section class="chapter" id="ch3">
+
+<div class="chapter-heading">
+  <div class="number">Chapter 03 • Handbook Unit 3</div>
+  <h2>Python Programming</h2>
+  <p>Python fundamentals, tokens, data types, control statements, CSV files and AI libraries.</p>
+</div>
+
+<h3>1. Introduction to Python</h3>
+
+<div class="card definition">
+  **Python** is a general-purpose, high-level programming language created by Guido van Rossum and released in 1991. Its name comes from the BBC comedy series *Monty Python's Flying Circus*.
+</div>
+
+**Features of Python:**
+- High-level language.
+- Interpreted language.
+- Free and open source.
+- Platform independent.
+- Easy to learn and use.
+- Supports ASCII and Unicode.
+- Used across different domains and industries.
+
+**Popular Python editors / IDEs:**
+- Python IDLE.
+- PyCharm.
+- Anaconda.
+- Spyder.
+- Jupyter Notebook.
+- Google Colab.
+
+<h4>Jupyter Notebook</h4>
+
+An open-source web application used to create and share documents containing live code, equations, visualisations and narrative text.
+
+Installation:
+<pre><code>pip install notebook</code></pre>
+
+To launch:
+<pre><code>jupyter notebook</code></pre>
+
+<h3>2. Python Tokens</h3>
+
+<div class="card definition">
+  **Token:** The smallest unit of a program recognised by the interpreter or compiler.
+</div>
+
+Python tokens are:
+
+1. Keywords.
+2. Identifiers.
+3. Literals.
+4. Operators.
+5. Punctuators.
+
+<h4>A. Keywords</h4>
+
+Reserved words used for special purposes in Python. They cannot be used as ordinary identifiers.
+
+Examples: `if`, `else`, `for`, `while`, `break`, `continue`, `import`, `def`, `return`, `True`, `False`, `None`, `and`, `or`, `not`.
+
+<h4>B. Identifiers</h4>
+
+Names used to identify variables, functions, classes, modules or other objects.
+
+**Rules:**
+- Cannot begin with a digit.
+- Can contain letters, digits and underscores.
+- Cannot contain special characters other than underscore.
+- Keywords cannot be used as identifiers.
+
+Valid: `name`, `_student`, `marks1`
+
+Invalid: `1name`, `str name`, `#marks`
+
+<h4>C. Literals</h4>
+
+Fixed values directly written in a program.
+
+| Type | Example |
+|---|---|
+| String | `"Hello"` |
+| Numeric | `10`, `5.5` |
+| Boolean | `True`, `False` |
+| Special | `None` |
+| Collections | `[1,2]`, `(1,2)` |
+
+<h4>D. Operators</h4>
+
+Symbols or keywords that perform operations on operands.
+
+| Operator type | Symbols | Purpose |
+|---|---|---|
+| Arithmetic | `+ - * / %` | Mathematical operations |
+| Relational | `== != < > <= >=` | Comparisons |
+| Assignment | `= += -=` | Assigning values |
+| Logical | `and or not` | Logical conditions |
+| Bitwise | `& | ^ << >>` | Bit-level operations |
+| Identity | `is`, `is not` | Object identity |
+| Membership | `in`, `not in` | Membership testing |
+
+<h4>E. Punctuators</h4>
+
+Symbols used to structure Python programs.
+
+Examples: `: ( ) [ ] { } , ; . ' "`
+
+<h3>3. Variables and Comments</h3>
+
+<div class="card definition">
+  **Variable:** A named label whose value can be used and processed during program execution.
+</div>
+
+Example:
+<pre><code>name = "Vedant"
+marks = 95
+print(name)
+print(marks)</code></pre>
+
+**Comments:** The `#` symbol is used to write comments. Comments improve readability and are not executed.
+
+<pre><code># This is a comment
+print("Hello")</code></pre>
+
+**print():** Displays output.
+
+**import:** Loads functionality from a library.
+
+<h3>4. Data Types in Python</h3>
+
+Python supports dynamic typing. The interpreter automatically determines a variable's type based on its value.
+
+| Data type | Description | Example |
+|---|---|---|
+| Integer | Whole numbers | `a = 10` |
+| Boolean | True / False | `result = True` |
+| Float | Decimal numbers | `x = 5.5` |
+| Complex | Real and imaginary parts | `num = 2+3j` |
+| String | Immutable text sequence | `name = "Ria"` |
+| List | Mutable collection | `[25, 15.6, "car"]` |
+| Tuple | Immutable collection | `(11, 12.3, "abc")` |
+| Set | Unordered collection, no duplicates | `{25, 3, 3.5}` |
+| Dictionary | Key-value pairs | `{1:"One", 2:"Two"}` |
+
+<h4>Mutable vs Immutable</h4>
+
+| Mutable | Immutable |
+|---|---|
+| List | String |
+| Set | Tuple |
+| Dictionary | — |
+
+Mutable objects can be changed after creation. Immutable objects cannot be changed in-place.
+
+<h4>Type Conversion / Type Casting</h4>
+
+`input()` accepts user input as a string.
+
+To receive other data types, use conversion functions.
+
+<pre><code>age = int(input("Enter age: "))
+height = float(input("Enter height: "))
+name = input("Enter name: ")
+
+print(age, height, name)</code></pre>
+
+**Important conversion functions:**
+
+- `int()` – converts to integer.
+- `float()` – converts to floating-point number.
+- `str()` – converts to string.
+- `type()` – identifies data type.
+
+<div class="card important">
+  **Exam trap:** Even if a user enters `45` using `input()`, Python initially treats it as the string `"45"`, not integer `45`.
+</div>
+
+<h3>5. Basic Python Programs</h3>
+
+<h4>Program 1: Display a string</h4>
+<pre><code>print("National Animal-Tiger")</code></pre>
+
+<h4>Program 2: Area of a rectangle</h4>
+<pre><code>length = 50
+breadth = 20
+
+area = length * breadth
+
+print("Area =", area)</code></pre>
+
+Output: `Area = 1000`
+
+<h4>Program 3: Read student marks and calculate total</h4>
+<pre><code>name = input("Enter student name: ")
+
+m1 = float(input("Enter mark 1: "))
+m2 = float(input("Enter mark 2: "))
+m3 = float(input("Enter mark 3: "))
+
+total = m1 + m2 + m3
+
+print("Student:", name)
+print("Total marks:", total)</code></pre>
+
+<h3>6. Control Flow Statements</h3>
+
+Control flow statements allow selective execution or repetition of code.
+
+Two major categories:
+
+- Selection statements.
+- Looping statements.
+
+<h4>A. Selection Statements</h4>
+
+`if` and `if-else` evaluate a test expression.
+
+Syntax:
+<pre><code>if condition:
+    statements
+else:
+    statements</code></pre>
+
+Example:
+<pre><code>marks = int(input("Enter marks: "))
+
+if marks >= 33:
+    print("Pass")
+else:
+    print("Fail")</code></pre>
+
+**Multiple conditions:**
+<pre><code>marks = int(input("Enter marks: "))
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 60:
+    print("Grade C")
+else:
+    print("Needs improvement")</code></pre>
+
+<h4>Triangle Classification Program</h4>
+<pre><code>a = int(input("Enter side 1: "))
+b = int(input("Enter side 2: "))
+c = int(input("Enter side 3: "))
+
+if a == b == c:
+    print("Equilateral triangle")
+elif a == b or b == c or a == c:
+    print("Isosceles triangle")
+else:
+    print("Scalene triangle")</code></pre>
+
+<h4>B. Looping Statements</h4>
+
+Loops execute a block of statements repeatedly.
+
+Python has two main loops:
+
+**1. For Loop**
+
+Used to iterate over a sequence. Particularly useful when the number of iterations is known.
+
+Syntax:
+<pre><code>for variable in sequence:
+    statements</code></pre>
+
+Example:
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+
+Output:
+<pre><code>0
+1
+2
+3
+4</code></pre>
+
+**Remember:** `range(5)` produces 0, 1, 2, 3, 4. The ending value is excluded.
+
+**2. While Loop**
+
+Repeats while a condition remains true.
+
+Syntax:
+<pre><code>while condition:
+    statements</code></pre>
+
+Example:
+<pre><code>i = 1
+
+while i <= 5:
+    print(i)
+    i += 1</code></pre>
+
+Output: 1, 2, 3, 4, 5.
+
+<h4>Loop Control Statements</h4>
+
+| Statement | Function |
+|---|---|
+| break | Terminates the loop |
+| continue | Skips current iteration and continues |
+| pass | Does nothing; placeholder statement |
+
+<h4>Program: First ten even natural numbers</h4>
+<pre><code>for i in range(2, 21, 2):
+    print(i)</code></pre>
+
+<h4>Program: Even numbers and squares from 100 to 110</h4>
+<pre><code>for i in range(100, 111):
+    if i % 2 == 0:
+        print(i, i*i)</code></pre>
+
+<h4>Program: Display elements and their types</h4>
+<pre><code>lst = [25, 15.6, "car", "XY", 100]
+
+for word in lst:
+    print(word, type(word))</code></pre>
+
+<h4>Program: Using list index</h4>
+<pre><code>lst = [25, 15.6, "car"]
+
+for i in range(len(lst)):
+    print(lst[i], type(lst[i]))</code></pre>
+
+**Important list concepts:**
+- Indexing starts from `0`.
+- Negative indexing starts from `-1` at the last element.
+- `len(lst)` gives the number of elements.
+
+<h4>Program: Split a string into words</h4>
+<pre><code>sentence = input("Enter a sentence: ")
+
+words = sentence.split()
+
+for word in words:
+    print(word)</code></pre>
+
+<h4>Program: Display a dictionary</h4>
+<pre><code>student = {
+    "name": "Ria",
+    "marks": 90
+}
+
+for key, value in student.items():
+    print(key, value)</code></pre>
+
+<h3>7. CSV Files</h3>
+
+<div class="card definition">
+  **CSV:** Comma Separated Values. A file format used to store tabular data in rows and columns, where values are separated by commas.
+</div>
+
+- Each line represents a record.
+- Each record contains fields or columns.
+- Commonly used to store AI datasets.
+- Python's `csv` module provides functions to read and write CSV files.
+
+<h4>Common CSV operations</h4>
+
+<pre><code>import csv
+
+# Open in reading mode
+file = open("student.csv", "r")
+
+# Open in writing mode
+file = open("student.csv", "w")
+
+# Create CSV writer
+wr = csv.writer(file)
+
+# Write a row
+wr.writerow([12, "Kalesh", 480])
+
+# Read records
+details = csv.reader(file)
+
+for rec in details:
+    print(rec)
+
+file.close()</code></pre>
+
+<h3>8. Python Libraries</h3>
+
+<div class="card definition">
+  **Library:** A collection of reusable modules and functions that provide specific functionality and simplify programming.
+</div>
+
+Example:
+<pre><code>import math
+
+print(math.sqrt(625))</code></pre>
+
+Output: `25.0`
+
+<h4>A. NumPy</h4>
+
+**Full form:** Numerical Python.
+
+NumPy is a powerful library for numerical computing and array processing.
+
+**Main features:**
+- Provides `ndarray`, an N-dimensional array.
+- Supports arrays of any dimension.
+- Arrays are homogeneous, meaning elements have the same data type.
+- Makes mathematical and numerical operations efficient.
+
+**Uses in AI:**
+- Store numerical datasets.
+- Calculate averages and totals.
+- Find maximum and minimum values.
+- Perform numerical analysis.
+
+Installation:
+<pre><code>pip install numpy</code></pre>
+
+Example:
+<pre><code>import numpy as np
+
+a = np.array([10, 20, 30, 40])
+
+print(a)
+print(a.mean())
+print(a.sum())
+print(a.max())
+print(a.min())</code></pre>
+
+<h4>B. Pandas</h4>
+
+Pandas refers to Panel Data and Python Data Analysis.
+
+It is a powerful library for data manipulation, analysis and exploration of structured data.
+
+**Main features:**
+- Built on NumPy.
+- Works with tabular data.
+- Supports CSV data.
+- Handles missing values.
+- Provides data manipulation and aggregation functions.
+
+Installation:
+<pre><code>pip install pandas</code></pre>
+
+**Two major data structures:**
+
+| Series | DataFrame |
+|---|---|
+| One-dimensional | Two-dimensional |
+| Similar to one spreadsheet column | Similar to a spreadsheet table |
+| Contains indexed values | Contains rows and columns |
+
+Example:
+<pre><code>import pandas as pd
+
+data = [10, 20, 30, 40]
+
+s = pd.Series(data)
+
+print(s)</code></pre>
+
+Example DataFrame:
+<pre><code>import pandas as pd
+
+data = {
+    "Name": ["Amit", "Ria", "Ved"],
+    "Marks": [75, 95, 88]
+}
+
+df = pd.DataFrame(data)
+
+print(df)</code></pre>
+
+**Important Pandas functions:**
+
+| Function | Purpose |
+|---|---|
+| `head()` | Displays first few rows |
+| `tail()` | Displays last few rows |
+| `info()` | Displays information about DataFrame |
+| `describe()` | Summary statistics |
+| `shape` | Number of rows and columns |
+| `loc[]` | Label-based access |
+| `iloc[]` | Integer-position-based access |
+| `isnull()` | Checks missing values |
+| `dropna()` | Removes rows/columns containing missing values |
+| `fillna()` | Replaces missing values |
+| `drop()` | Removes specified rows or columns |
+
+<h4>Importing a CSV into Pandas</h4>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("admission.csv")
+
+print(df)
+print(df.head())
+print(df.shape)
+print(df["Gender"])</code></pre>
+
+<h4>Exporting a DataFrame to CSV</h4>
+<pre><code>df.to_csv("output.csv", index=False)</code></pre>
+
+<h4>C. Scikit-learn</h4>
+
+Scikit-learn, also called Sklearn, is a machine learning library used to build, train and evaluate ML models.
+
+**Uses:**
+- Classification.
+- Regression.
+- Clustering.
+- Model selection.
+- Model evaluation.
+
+It integrates with NumPy, SciPy and Pandas.
+
+Installation:
+<pre><code>pip install scikit-learn</code></pre>
+
+<h4>Basic machine learning workflow</h4>
+
+<div class="flow">
+  <span>Load Data</span><b>→</b>
+  <span>Split Data</span><b>→</b>
+  <span>Train Model</span><b>→</b>
+  <span>Predict</span><b>→</b>
+  <span>Evaluate</span>
+</div>
+
+**Important functions:**
+
+| Function | Purpose |
+|---|---|
+| `load_iris()` | Loads Iris dataset |
+| `train_test_split()` | Divides data into training and testing sets |
+| `KNeighborsClassifier()` | Creates KNN classification model |
+| `fit()` | Trains model |
+| `predict()` | Makes predictions |
+| `accuracy_score()` | Calculates accuracy |
+
+<h4>Example: Iris Classification</h4>
+
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn import metrics
+
+# Load dataset
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create classifier
+knn = KNeighborsClassifier(n_neighbors=3)
+
+# Train model
+knn.fit(X_train, y_train)
+
+# Predict
+y_pred = knn.predict(X_test)
+
+# Evaluate
+accuracy = metrics.accuracy_score(y_test, y_pred)
+
+print("Accuracy:", accuracy)
+
+# Predict new samples
+sample = [[5, 5, 3, 2], [2, 4, 3, 5]]
+
+preds = knn.predict(sample)
+
+pred_species = []
+
+for p in preds:
+    pred_species.append(iris.target_names[p])
+
+print("Predictions:", pred_species)</code></pre>
+
+**Understanding the workflow:**
+
+- `X` represents input features.
+- `y` represents target labels.
+- Training data is used to train the model.
+- Testing data evaluates its performance.
+- `fit()` trains.
+- `predict()` predicts.
+- `accuracy_score()` evaluates.
+
+<h3>9. Important Python Exam Traps</h3>
+
+| Question | Correct concept |
+|---|---|
+| `"45"` data type | String |
+| Convert string to integer | `int(x)` |
+| Comment symbol | `#` |
+| Valid identifier | `_str` |
+| List brackets | `[ ]` |
+| Last list index | `-1` |
+| Data type function | `type()` |
+| Stop a loop | `break` |
+| NumPy array structure | `ndarray` |
+| First DataFrame rows | `head()` |
+| Remove missing rows | `dropna()` |
+| CSV full form | Comma Separated Values |
+
+<h3>10. Programs to Practise</h3>
+
+<h4>A. Calculate 15% and 20% tip</h4>
+<pre><code>bill = float(input("Enter total bill: "))
+
+tip15 = bill * 0.15
+tip20 = bill * 0.20
+
+print("15% tip:", tip15)
+print("20% tip:", tip20)</code></pre>
+
+<h4>B. Driving licence eligibility</h4>
+<pre><code>age = int(input("Enter age: "))
+
+if age >= 18:
+    print("Eligible for driving licence")
+else:
+    print("Not eligible")</code></pre>
+
+<h4>C. Car servicing after 15,000 km</h4>
+<pre><code>km = int(input("Enter odometer reading: "))
+
+if km >= 15000:
+    print("Car needs servicing")
+else:
+    print("Car does not need servicing yet")</code></pre>
+
+<h4>D. Net Salary</h4>
+<pre><code>basic = float(input("Enter basic salary: "))
+
+hra = basic * 0.30
+da = basic * 0.20
+pf = basic * 0.12
+
+net_salary = basic + hra + da - pf
+
+print("Net Salary:", net_salary)</code></pre>
+
+<h3>11. Chapter 3: Exam Preparation</h3>
+
+Prioritise:
+- Five types of tokens.
+- Rules of identifiers.
+- All nine data types.
+- Mutable vs immutable.
+- Type casting and `input()`.
+- `if`, `if-else` and `elif`.
+- `for` and `while` loops.
+- `break`, `continue`, `pass`.
+- CSV operations.
+- NumPy, Pandas and Scikit-learn.
+- Series vs DataFrame.
+- Scikit-learn workflow and functions.
+
+<div class="mindmap">
+  <h3>CHAPTER 3 — COMPLETE MIND MAP</h3>
+  <div class="map-root">PYTHON PROGRAMMING</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>1. Python Basics</strong>
+      <ul>
+        <li>Guido van Rossum</li>
+        <li>1991</li>
+        <li>High-level, interpreted</li>
+        <li>Cross-platform</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>2. Tokens</strong>
+      <ul>
+        <li>Keywords</li>
+        <li>Identifiers</li>
+        <li>Literals</li>
+        <li>Operators</li>
+        <li>Punctuators</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>3. Data Types</strong>
+      <ul>
+        <li>int, bool, float, complex</li>
+        <li>String, list, tuple</li>
+        <li>Set, dictionary</li>
+        <li>Mutable / immutable</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>4. Control Flow</strong>
+      <ul>
+        <li>if / elif / else</li>
+        <li>for loop</li>
+        <li>while loop</li>
+        <li>break / continue / pass</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>5. Operators</strong>
+      <ul>
+        <li>Arithmetic</li>
+        <li>Relational</li>
+        <li>Assignment</li>
+        <li>Logical</li>
+        <li>Bitwise, identity, membership</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>6. CSV</strong>
+      <ul>
+        <li>Comma Separated Values</li>
+        <li>csv.reader()</li>
+        <li>csv.writer()</li>
+        <li>Read / write / close</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>7. NumPy</strong>
+      <ul>
+        <li>Numerical Python</li>
+        <li>ndarray</li>
+        <li>Numerical computing</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>8. Pandas</strong>
+      <ul>
+        <li>Series: 1D</li>
+        <li>DataFrame: 2D</li>
+        <li>read_csv()</li>
+        <li>head(), loc, iloc, dropna()</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>9. Scikit-learn</strong>
+      <ul>
+        <li>load_iris()</li>
+        <li>train_test_split()</li>
+        <li>fit()</li>
+        <li>predict()</li>
+        <li>accuracy_score()</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="revision">
+  <h3>CHAPTER 3 — ONE-LOOK REVISION</h3>
+  <div class="revision-grid">
+    <div><strong>Python</strong>High-level, interpreted, dynamic, open-source language.</div>
+    <div><strong>Tokens</strong>Keywords, Identifiers, Literals, Operators, Punctuators.</div>
+    <div><strong>Input</strong>`input()` returns a string; convert using `int()` or `float()`.</div>
+    <div><strong>Lists</strong>Index starts at 0; last index is -1.</div>
+    <div><strong>Selection</strong>if / elif / else.</div>
+    <div><strong>Iteration</strong>for and while.</div>
+    <div><strong>CSV</strong>Comma Separated Values.</div>
+    <div><strong>NumPy</strong>ndarray and numerical computing.</div>
+    <div><strong>Pandas</strong>Series and DataFrame.</div>
+    <div><strong>Scikit-learn</strong>Load → Split → Fit → Predict → Evaluate.</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- CHAPTER 4 -->
+<!-- ================================================= -->
+
+<section class="chapter" id="ch4">
+
+<div class="chapter-heading">
+  <div class="number">Chapter 04 • Handbook Unit 4</div>
+  <h2>Introduction to Capstone Project</h2>
+  <p>Problem identification, decomposition, Design Thinking, empathy maps, 5W1H and SDGs.</p>
+</div>
+
+<h3>1. What is a Capstone Project?</h3>
+
+<div class="card definition">
+  **Capstone Project:** A project in which students research a topic, understand the subject deeply and integrate the knowledge they have gathered to develop a solution to a problem.
+</div>
+
+An AI Capstone Project allows students to apply their AI skills as a final step in their learning journey and demonstrate their understanding.
+
+<h4>Skills developed through a Capstone Project</h4>
+
+- Working as a team.
+- Identifying real-world problems.
+- Understanding the impact of problems on users.
+- Brainstorming and selecting solutions.
+- Deciding which AI technique may be useful.
+- Ethically collecting and using data.
+- Building and testing prototypes.
+- Improving solutions through user feedback.
+- Presenting and pitching ideas.
+
+**Examples:**
+1. Stock Prices Predictor.
+2. Sentiment Analyzer.
+3. Movie Ticket Price Predictor.
+4. Students Results Predictor.
+5. Human Activity Recognition.
+6. Classifying Humans and Animals in Images.
+
+<h3>2. Is There a Pattern?</h3>
+
+Before beginning an AI development project, the fundamental question is:
+
+<div class="card important" style="text-align:center">
+  <strong>IS THERE A PATTERN?</strong>
+  <p>AI is useful when patterns can be identified in data.</p>
+</div>
+
+Predictive analysis helps identify patterns through five important questions:
+
+| Question | AI approach |
+|---|---|
+| Which category? | Classification |
+| How much or how many? | Regression |
+| Which group? | Clustering |
+| Is this unusual? | Anomaly Detection |
+| Which option should be taken? | Recommendation |
+
+<h3>3. Problem Decomposition</h3>
+
+<div class="card definition">
+  **Problem Decomposition:** Breaking a complex problem into smaller, manageable parts so that each part can be analysed and solved more easily.
+</div>
+
+**Four steps:**
+
+1. Understand and restate the problem in your own words.
+   - Identify desired inputs and outputs.
+   - Ask clarifying questions.
+
+2. Break the problem into a few large parts.
+   - List the major components.
+
+3. Break complicated parts into smaller parts.
+   - Continue until the pieces are manageable.
+
+4. Code and solve one small part at a time.
+   - Implement.
+   - Test independently.
+   - Correct errors.
+
+<div class="flow">
+  <span>Understand</span><b>→</b>
+  <span>Break into parts</span><b>→</b>
+  <span>Break further</span><b>→</b>
+  <span>Implement & Test</span>
+</div>
+
+**Example: Traffic Jam Problem**
+
+Major causes:
+- Bad roads.
+- Accidents.
+- Office hours.
+- Rash driving.
+- Inappropriate traffic signals.
+- Overcrowded areas.
+
+Further decomposition of rash driving:
+- Overspeeding.
+- Inexperienced drivers.
+- Careless driving.
+
+Each smaller problem can then be addressed separately.
+
+<h3>4. Critical and Creative Thinking</h3>
+
+| Critical Thinking | Creative Thinking |
+|---|---|
+| Analyses situations | Generates new ideas |
+| Uses facts and data | Finds innovative solutions |
+| Evaluates evidence | Explores possibilities |
+| Makes reasoned judgements | Develops alternatives |
+
+Both are necessary to identify problems, evaluate information, brainstorm solutions and reach conclusions.
+
+<h3>5. Design Thinking</h3>
+
+<div class="card definition">
+  **Design Thinking:** A non-linear, iterative process used by teams to understand users, challenge assumptions, redefine problems and create innovative solutions that can be prototyped and tested.
+</div>
+
+**Five stages of Design Thinking:**
+
+<div class="flow">
+  <span>Empathise</span><b>→</b>
+  <span>Define</span><b>→</b>
+  <span>Ideate</span><b>→</b>
+  <span>Prototype</span><b>→</b>
+  <span>Test</span>
+</div>
+
+The process is iterative, meaning teams may return to earlier stages based on new findings or feedback.
+
+<h4>Stage 1: Empathise</h4>
+
+The first stage focuses on understanding the user and their experience.
+
+- Put yourself in the user's position.
+- Observe their behaviour.
+- Interact with users.
+- Understand their feelings and expectations.
+- Avoid preconceived assumptions.
+
+**Three ways of understanding users:**
+1. Observation.
+2. Interaction.
+3. Imagination.
+
+<h4>Empathy Map</h4>
+
+An empathy map is a tool used to understand user needs and behaviour.
+
+It contains four quadrants:
+
+| Quadrant | Meaning |
+|---|---|
+| Says | What the user says aloud |
+| Thinks | What the user thinks about the problem |
+| Does | What actions the user performs |
+| Feels | Emotional state of the user |
+
+<div class="map-grid">
+  <div class="map-branch">
+    <strong>SAYS</strong>
+    What does the user say?
+  </div>
+  <div class="map-branch">
+    <strong>THINKS</strong>
+    What is going through their mind?
+  </div>
+  <div class="map-branch">
+    <strong>DOES</strong>
+    What actions do they take?
+  </div>
+  <div class="map-branch">
+    <strong>FEELS</strong>
+    What emotions do they experience?
+  </div>
+</div>
+
+A persona is a realistic general profile of the user. It may include education, lifestyle, interests, values, goals, needs, attitudes and actions.
+
+<h4>Stage 2: Define</h4>
+
+In this stage, information collected during empathy is analysed and the actual problem is clearly defined.
+
+**5W1H Method**
+
+5W1H is a questioning method used to understand and decompose a problem.
+
+| Question | What it identifies |
+|---|---|
+| Who? | Who is affected? |
+| What? | What is the problem? |
+| Where? | Where does it occur? |
+| When? | When does it occur? |
+| Why? | Why does it happen? |
+| How? | How can it be solved? |
+
+<h4>Problem Statement</h4>
+
+A problem statement clearly explains:
+- Who faces the problem.
+- What the problem is.
+- The situation or context.
+- The intended direction of the solution.
+
+**Example:**
+
+Students have difficulty selecting suitable subjects during admission to higher secondary classes. The problem can be addressed by developing a system that analyses students' aptitude and recommends suitable subjects.
+
+<h4>Stage 3: Ideate</h4>
+
+<div class="card definition">
+  **Ideation:** The process of generating ideas and possible solutions through brainstorming, sketching and other creative activities.
+</div>
+
+The objective is to generate multiple possible solutions before selecting the most appropriate one.
+
+**Techniques of Ideation:**
+
+1. Brainstorming: Group members generate ideas together.
+2. Brain dump: Individual brainstorming; a person writes down their ideas.
+3. Brainwriting: Members write ideas instead of immediately speaking them, allowing everyone to contribute.
+4. Storyboarding: Presents ideas or a solution as a sequence of visual frames.
+
+<h4>Stage 4: Prototype</h4>
+
+<div class="card definition">
+  **Prototype:** An initial model or representation of a proposed solution created to understand how it may work.
+</div>
+
+Examples:
+- Drawings.
+- Posters.
+- Group role-playing.
+- Homemade gadgets.
+- 3D-printed products.
+- Application or chatbot mock-ups.
+
+<h4>Stage 5: Test</h4>
+
+The prototype is presented to users to collect feedback.
+
+- Observe user interaction.
+- Identify problems.
+- Collect suggestions.
+- Improve the prototype.
+- Repeat the process if necessary.
+
+<h3>6. Sustainable Development Goals (SDGs)</h3>
+
+The Sustainable Development Goals are global goals established by the United Nations to address major challenges and promote sustainable development.
+
+They provide a framework for identifying meaningful real-world problems.
+
+**Important SDG areas discussed in the handbook:**
+- Good health and well-being.
+- Gender equality.
+- Renewable energy.
+- Combating hunger and poverty.
+- Protecting resources.
+- Responsible consumption and production.
+- Access to education.
+- Sustainable and safe cities and communities.
+
+<div class="card remember">
+  **SDG connection:** A Capstone Project should ideally address a real-world issue that can be associated with an appropriate Sustainable Development Goal.
+</div>
+
+<h3>7. Project Abstract Creation</h3>
+
+The handbook provides the following format for preparing a project abstract using Design Thinking.
+
+1. Project Name.
+2. Team Members' Names.
+3. Problem Selection.
+4. Users Affected by the Problem.
+5. Empathise – create an Empathy Map.
+6. Define – use 5W1H and write the Problem Statement.
+7. Ideate – brainstorm possible solutions.
+8. Prototype – prepare a model or representation.
+9. Test – optional at this stage.
+
+<h4>Handbook Example: Subject Selection Problem</h4>
+
+**Problem:** Class X students are confused about selecting subjects for their higher secondary education.
+
+**SDG:** SDG 4 – Quality Education.
+
+**Users:** Students seeking admission into higher secondary courses, along with parents and well-wishers.
+
+**Empathise:** Interview two groups:
+- Students already studying in higher secondary classes.
+- Students who are about to take admission.
+
+**Define using 5W1H:**
+
+| Question | Answer |
+|---|---|
+| Who? | Students seeking admission; parents may also be users |
+| What? | Difficulty choosing subjects and suitable schools |
+| Where? | Places where higher secondary admissions take place |
+| When? | During admission |
+| Why? | Lack of information about available subjects and combinations |
+| How? | A system analysing aptitude and recommending subjects and schools |
+
+**Problem Statement:**
+
+Students have difficulty selecting subjects of their interest during admission. This can be solved by developing a system that analyses students' aptitude and suggests suitable subjects.
+
+**Ideation options:**
+1. Application recommending subjects.
+2. Chatbot for conversations.
+3. Robot giving advice.
+4. Mobile application providing recommendations.
+
+**Prototype selected:** A chatbot that provides subject-selection guidance.
+
+<h3>8. Chapter 4: Exam Preparation</h3>
+
+Focus particularly on:
+- Definition and importance of Capstone Project.
+- Five predictive-analysis approaches.
+- Four steps of problem decomposition.
+- Critical vs creative thinking.
+- Definition of Design Thinking.
+- Five stages in their correct sequence.
+- Four empathy-map quadrants.
+- 5W1H.
+- Four ideation techniques.
+- SDGs.
+- Project abstract format.
+
+<div class="mindmap">
+  <h3>CHAPTER 4 — COMPLETE MIND MAP</h3>
+  <div class="map-root">AI CAPSTONE PROJECT</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>1. Capstone Project</strong>
+      <ul>
+        <li>Research</li>
+        <li>Apply knowledge</li>
+        <li>Solve real problems</li>
+        <li>Develop practical skills</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>2. Pattern Identification</strong>
+      <ul>
+        <li>Which category? Classification</li>
+        <li>How much? Regression</li>
+        <li>Which group? Clustering</li>
+        <li>Unusual? Anomaly Detection</li>
+        <li>Which option? Recommendation</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>3. Decomposition</strong>
+      <ul>
+        <li>Understand</li>
+        <li>Break into large parts</li>
+        <li>Break into smaller parts</li>
+        <li>Implement and test</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>4. Design Thinking</strong>
+      <ul>
+        <li>Empathise</li>
+        <li>Define</li>
+        <li>Ideate</li>
+        <li>Prototype</li>
+        <li>Test</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>5. Empathy Map</strong>
+      <ul>
+        <li>Says</li>
+        <li>Thinks</li>
+        <li>Does</li>
+        <li>Feels</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>6. Define</strong>
+      <ul>
+        <li>Who</li>
+        <li>What</li>
+        <li>Where</li>
+        <li>When</li>
+        <li>Why</li>
+        <li>How</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>7. Ideation</strong>
+      <ul>
+        <li>Brainstorming</li>
+        <li>Brain dump</li>
+        <li>Brainwriting</li>
+        <li>Storyboarding</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>8. SDGs</strong>
+      <ul>
+        <li>Health</li>
+        <li>Education</li>
+        <li>Energy</li>
+        <li>Equality</li>
+        <li>Poverty and hunger</li>
+        <li>Sustainable cities</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="revision">
+  <h3>CHAPTER 4 — ONE-LOOK REVISION</h3>
+  <div class="revision-grid">
+    <div><strong>Capstone</strong>Final integrated project that solves a problem.</div>
+    <div><strong>First AI question</strong>Is there a pattern?</div>
+    <div><strong>Predictive approaches</strong>Classification, Regression, Clustering, Anomaly Detection, Recommendation.</div>
+    <div><strong>Decomposition</strong>Understand → Break → Break further → Code and test.</div>
+    <div><strong>Design Thinking</strong>Empathise → Define → Ideate → Prototype → Test.</div>
+    <div><strong>Empathy Map</strong>Says, Thinks, Does, Feels.</div>
+    <div><strong>5W1H</strong>Who, What, Where, When, Why, How.</div>
+    <div><strong>Ideation</strong>Brainstorm, Brain dump, Brainwriting, Storyboarding.</div>
+    <div><strong>SDGs</strong>United Nations Sustainable Development Goals.</div>
+    <div><strong>Project Abstract</strong>Name → Problem → Users → Empathise → Define → Ideate → Prototype → Test.</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- CHAPTER 5 -->
+<!-- ================================================= -->
+
+<section class="chapter" id="ch5">
+
+<div class="chapter-heading">
+  <div class="number">Chapter 05 • Handbook Unit 5</div>
+  <h2>Data Literacy – Data Collection to Data Analysis</h2>
+  <p>Data collection, measurement, statistics, visualisation, matrices and preprocessing.</p>
+</div>
+
+<h3>1. What is Data?</h3>
+
+<div class="card definition">
+  **Data:** A representation of facts or instructions about an entity that can be processed or communicated by humans or machines.
+</div>
+
+AI is essentially data-driven. It converts large amounts of raw data into useful and actionable information.
+
+<h4>Data Literacy</h4>
+
+<div class="card definition">
+  **Data Literacy:** The ability to find and use data effectively, including collecting, organising, checking quality, analysing, understanding results and using data ethically.
+</div>
+
+**Why is it important in AI?**
+- AI systems learn from data.
+- Data must be appropriate and valid.
+- Data analysis helps discover patterns.
+- Useful information supports decision-making.
+- Poor data can affect model performance.
+
+<h3>2. Data Collection</h3>
+
+<div class="card definition">
+  **Data Collection:** The process of gathering data from different sources so that it can be analysed to identify patterns and build predictive models.
+</div>
+
+Data collection includes scraping, capturing and loading data from online and offline sources.
+
+**Important considerations:**
+
+1. Data quantity depends on the features and complexity of the model.
+2. Diversity is essential because the model must cover different situations.
+3. Small batches can be used initially to observe model performance.
+4. Complex applications, such as medical AI, may require huge volumes of data.
+5. Data requirements, collection and analysis are iterative throughout a project.
+
+<h4>Sources of Data</h4>
+
+<div class="flow">
+  <span>Data Sources</span><b>→</b>
+  <span>Primary</span><b>+</b>
+  <span>Secondary</span>
+</div>
+
+<h4>A. Primary Data Sources</h4>
+
+Primary sources are created specifically to collect data for analysis.
+
+| Method | Description | Example |
+|---|---|---|
+| Survey | Collects information through interviews, questionnaires or forms | Consumer preference survey |
+| Interview | Direct communication with people | Employee feedback |
+| Observation | Watching and recording behaviour | Children's play patterns |
+| Experiment | Changes variables to observe effects | Testing advertising campaigns |
+| Marketing Campaign | Uses customer data to predict behaviour | Personalised email marketing |
+| Questionnaire | List of questions to gather information | Satisfaction rating form |
+
+**Questionnaire:** A tool used within surveys. It can collect quantitative or qualitative information.
+
+<h4>B. Secondary Data Sources</h4>
+
+Secondary data already exists and is stored for reuse.
+
+Examples include books, journals, newspapers, websites and internal databases.
+
+| Method | Description | Example |
+|---|---|---|
+| Social Media Data Tracking | Collecting user posts, comments and interactions | Sentiment analysis |
+| Web Scraping | Extracting specific information from websites | Product price comparison |
+| Satellite Data Tracking | Gathering information about Earth using satellites | Weather monitoring |
+| Online Data Platforms | Accessing existing datasets | Kaggle and GitHub |
+
+<div class="card important">
+  **Primary vs Secondary**
+
+  Primary = Data collected specifically for the current research.
+
+  Secondary = Existing data collected earlier and reused.
+</div>
+
+<h3>3. Exploring Data</h3>
+
+Data exploration means understanding the dataset and its values.
+
+It helps identify:
+- Typical values.
+- Unusual values.
+- Distribution and spread.
+- Extreme values.
+- Errors or problems that could affect conclusions.
+
+<h3>4. Levels of Measurement</h3>
+
+Data can be divided into qualitative and quantitative categories.
+
+<div class="flow">
+  <span>Levels of Measurement</span>
+  <b>→</b>
+  <span>Qualitative<br>Nominal / Ordinal</span>
+  <b>+</b>
+  <span>Quantitative<br>Interval / Ratio</span>
+</div>
+
+<h4>A. Nominal Level</h4>
+
+- Categories or names only.
+- No natural order or ranking.
+- Cannot be used for mathematical calculations.
+- Simplest level of measurement.
+
+**Examples:**
+- Eye colour.
+- Smartphone brands.
+- Seasons.
+- Yes/No responses.
+- Player jersey numbers.
+
+<h4>B. Ordinal Level</h4>
+
+- Categories arranged in a specific order.
+- Ranking is possible.
+- Differences between ranks cannot be measured accurately.
+- Cannot be used for meaningful arithmetic calculations.
+
+**Examples:**
+- Excellent, Good, Satisfactory, Unsatisfactory.
+- Grades A, B, C.
+- Restaurant ratings from poor to excellent.
+
+<h4>C. Interval Level</h4>
+
+- Values have a definite order.
+- Differences between values are meaningful.
+- No absolute or true zero point.
+- Ratios are not meaningful.
+
+**Examples:** Celsius and Fahrenheit temperature scales.
+
+Example: 80°C is not four times as hot as 20°C.
+
+<h4>D. Ratio Level</h4>
+
+- Has a definite order.
+- Differences can be measured.
+- Has a true zero point.
+- Ratios are meaningful.
+- Supports addition, subtraction, multiplication and division.
+
+**Examples:**
+- Weight.
+- Height.
+- Distance.
+- Income.
+
+Example: 80 kg is twice 40 kg.
+
+<h4>Comparison of Four Measurement Levels</h4>
+
+| Feature | Nominal | Ordinal | Interval | Ratio |
+|---|---|---|---|---|
+| Categories | Yes | Yes | Numerical | Numerical |
+| Order | No | Yes | Yes | Yes |
+| Differences meaningful | No | No | Yes | Yes |
+| True zero | No | No | No | Yes |
+| Ratios meaningful | No | No | No | Yes |
+| Example | Eye colour | Grades | Celsius | Weight |
+
+**Quantitative data classification:**
+
+- Discrete: Countable values.
+- Continuous: Values that can take any value within a range.
+
+<h3>5. Statistical Analysis of Data</h3>
+
+<div class="card definition">
+  **Statistics:** The science of data; a collection of mathematical techniques used to extract information from data.
+</div>
+
+<h4>Measures of Central Tendency</h4>
+
+Central tendency summarises an entire dataset using a single representative value.
+
+Three main measures:
+
+1. Mean.
+2. Median.
+3. Mode.
+
+<h4>A. Mean</h4>
+
+Mean is the total of all observations divided by the number of observations.
+
+<div class="card important">
+  <strong>Formula:</strong>
+  <p style="font-size:20px;text-align:center">Mean = Σx / n</p>
+  For frequency distributions:
+
+  <p style="text-align:center">Mean = Σfx / n</p>
+
+  Where:
+  - Σ = Sum.
+  - f = Frequency.
+  - x = Score.
+  - n = Total number of observations.
+</div>
+
+**Example:**
+
+S = {5, 10, 15, 20, 30}
+
+Mean = (5 + 10 + 15 + 20 + 30) / 5
+
+Mean = 80 / 5 = **16**
+
+<h4>B. Median</h4>
+
+Median is the middle value of an arranged dataset.
+
+**Steps:**
+1. Arrange observations in ascending order.
+2. Identify the middle value.
+
+For odd number of observations:
+
+Median = Value at position (n + 1) / 2.
+
+For even number of observations:
+
+Median = Average of the two middle values.
+
+Example:
+
+10, 20, 27, 30, 40
+
+Median = **27**
+
+<h4>C. Mode</h4>
+
+Mode is the value that occurs most frequently in a dataset.
+
+Example:
+
+10, 15, 22, 22, 22, 30, 40
+
+Mode = **22**
+
+<h4>Mean vs Median vs Mode</h4>
+
+| Mean | Median | Mode |
+|---|---|---|
+| Arithmetic average | Middle value | Most frequent value |
+| Uses all observations | Depends on ordered position | Depends on frequency |
+| Can be affected by extreme values | Less affected by extreme values | Useful for most frequent category/value |
+
+<h3>6. Variance and Standard Deviation</h3>
+
+These are measures of dispersion. They explain how spread out data values are around the mean.
+
+**Variance:** The average of squared deviations from the mean.
+
+**Standard Deviation:** The positive square root of variance.
+
+<div class="card important">
+  <strong>Population variance:</strong>
+  <p style="text-align:center;font-size:18px">σ² = Σ(x − μ)² / N</p>
+
+  <strong>Population standard deviation:</strong>
+  <p style="text-align:center;font-size:18px">σ = √σ²</p>
+
+  Where:
+  - x = Individual observation.
+  - μ = Mean.
+  - N = Total observations.
+</div>
+
+**Example from the handbook:**
+
+Heights of five dogs:
+
+600, 470, 170, 430, 300 mm.
+
+Mean = 394 mm.
+
+Variance:
+
+[(206)² + (76)² + (-224)² + (36)² + (-94)²] / 5
+
+= 108520 / 5
+
+= **21704**
+
+Standard deviation:
+
+√21704 = **147.32 mm**
+
+<h4>Interpretation</h4>
+
+- Low variance: Values are close to the mean.
+- High variance: Values are widely spread.
+- Low standard deviation: Less dispersion.
+- High standard deviation: More dispersion.
+
+<h4>Python Statistical Functions</h4>
+
+The handbook introduces the Python `statistics` library.
+
+| Function | Purpose |
+|---|---|
+| `mean()` | Mean |
+| `median()` | Median |
+| `mode()` | Mode |
+| `variance()` | Variance |
+| `stdev()` | Standard deviation |
+
+Example:
+<pre><code>import statistics
+
+data = [10, 20, 30, 40, 50]
+
+print(statistics.mean(data))
+print(statistics.median(data))
+print(statistics.mode(data))
+print(statistics.variance(data))
+print(statistics.stdev(data))</code></pre>
+
+<h3>7. Representation of Data</h3>
+
+Data representation presents large quantities of information in a compact, understandable format.
+
+Two broad methods:
+
+**A. Non-Graphical Techniques**
+- Tabular form.
+- Case form.
+
+**B. Graphical Techniques**
+- Line graphs.
+- Bar graphs.
+- Histograms.
+- Scatter plots.
+- Pie charts.
+
+<div class="card definition">
+  **Data Visualisation:** Graphical or pictorial representation of data using charts and graphs to make information easier to interpret.
+</div>
+
+<h4>Matplotlib</h4>
+
+Matplotlib is a Python library used for creating graphs and charts.
+
+`pyplot` is a submodule that provides a convenient interface.
+
+Installation:
+<pre><code>pip install matplotlib</code></pre>
+
+Import:
+<pre><code>import matplotlib.pyplot as plt</code></pre>
+
+**Important functions:**
+
+| Function | Purpose |
+|---|---|
+| `title()` | Adds graph title |
+| `xlabel()` | Labels X-axis |
+| `ylabel()` | Labels Y-axis |
+| `xlim()` | Sets X-axis limits |
+| `ylim()` | Sets Y-axis limits |
+| `xticks()` | Sets X-axis tick marks |
+| `yticks()` | Sets Y-axis tick marks |
+| `show()` | Displays graph |
+| `savefig()` | Saves graph |
+| `figure(figsize=...)` | Controls graph size |
+
+<h4>A. Line Graph</h4>
+
+- Represents continuous data.
+- Shows trends and changes over time.
+- Upward slope indicates an increase.
+- Downward slope indicates a decrease.
+
+**Python function:** `plot()`
+
+Example:
+<pre><code>import matplotlib.pyplot as plt
+
+tests = [1, 2, 3, 4, 5]
+marks = [25, 34, 49, 40, 48]
+
+plt.plot(tests, marks, marker='o')
+
+plt.title("Test Performance")
+plt.xlabel("Test")
+plt.ylabel("Marks")
+
+plt.show()</code></pre>
+
+<h4>B. Bar Graph</h4>
+
+- Represents categorical data.
+- Uses rectangular bars.
+- Bar height or length represents values.
+- Useful for comparing different categories.
+
+**Python function:** `bar()`
+
+Example:
+<pre><code>import matplotlib.pyplot as plt
+
+schools = ["Oxford", "DPS", "Jyothis",
+           "Sanskriti", "Bombay"]
+
+students = [123, 87, 105, 146, 34]
+
+plt.bar(schools, students)
+
+plt.title("Students Attending Seminar")
+plt.xlabel("Schools")
+plt.ylabel("Students")
+
+plt.show()</code></pre>
+
+<h4>C. Histogram</h4>
+
+- Shows frequency distribution.
+- Uses vertical rectangles.
+- Data is divided into intervals called bins.
+- Useful for understanding distribution and central tendency.
+- The handbook notes that it represents one distribution per axis.
+
+**Python function:** `hist()`
+
+Example:
+<pre><code>import matplotlib.pyplot as plt
+
+heights = [
+    141,145,142,147,144,148,
+    141,142,149,144,143,149,
+    146,141,147,142,143
+]
+
+plt.hist(heights, bins=5)
+
+plt.title("Distribution of Heights")
+plt.xlabel("Height")
+plt.ylabel("Frequency")
+
+plt.show()</code></pre>
+
+<h4>D. Scatter Plot</h4>
+
+- Displays relationships between two numerical variables.
+- Uses points plotted on X and Y axes.
+- Helps identify positive and negative correlations.
+- Shows clusters, patterns and trends.
+
+**Python function:** `scatter()`
+
+Example:
+<pre><code>import matplotlib.pyplot as plt
+
+study_hours = [1, 2, 3, 4, 5, 6]
+marks = [40, 50, 60, 65, 80, 90]
+
+plt.scatter(study_hours, marks)
+
+plt.title("Study Hours vs Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+
+plt.show()</code></pre>
+
+<h4>E. Pie Chart</h4>
+
+- Circular chart divided into segments.
+- Each segment represents a proportion of the whole.
+- Useful for comparing parts of a total.
+- Recommended to limit categories to seven for clarity.
+- Zero values cannot be shown.
+- Not suitable for showing changes over time.
+
+**Python function:** `pie()`
+
+Example:
+<pre><code>import matplotlib.pyplot as plt
+
+subjects = ["English", "Maths", "Science",
+            "Social Science", "AI", "PE"]
+
+periods = [6, 8, 8, 7, 3, 2]
+
+plt.pie(periods, labels=subjects,
+        autopct="%1.1f%%")
+
+plt.title("Weekly Subject Periods")
+
+plt.show()</code></pre>
+
+<h4>Comparison of Graphs</h4>
+
+| Graph | Function | Main purpose |
+|---|---|---|
+| Line | `plot()` | Trends and changes |
+| Bar | `bar()` | Category comparison |
+| Histogram | `hist()` | Frequency distribution |
+| Scatter | `scatter()` | Relationship between two variables |
+| Pie | `pie()` | Parts of a whole |
+
+<h3>8. Introduction to Matrices</h3>
+
+<div class="card definition">
+  **Matrix:** A rectangular arrangement of numbers or elements in rows and columns.
+</div>
+
+Matrices are used in AI because data, including digital images, can be represented numerically.
+
+**Order of a matrix:** If a matrix has m rows and n columns, its order is m × n.
+
+Example: A matrix with 3 rows and 2 columns has order 3 × 2 and contains 6 elements.
+
+An element is represented by `aᵢⱼ`, where:
+- i represents the row.
+- j represents the column.
+
+<h4>Matrix Operations</h4>
+
+**1. Addition**
+
+Corresponding elements are added. Both matrices must have the same order.
+
+Example:
+
+<pre><code>A = [ 3   2 ]
+    [ 4  -1 ]
+    [ 2   0 ]
+
+B = [ 6   3 ]
+    [ 5   9 ]
+    [ 3   2 ]
+
+A + B = [ 9   5 ]
+        [ 9   8 ]
+        [ 5   2 ]</code></pre>
+
+**2. Subtraction**
+
+Corresponding elements are subtracted. Both matrices must have the same order.
+
+<pre><code>A - B = [ a11-b11   a12-b12 ]
+        [ a21-b21   a22-b22 ]</code></pre>
+
+**3. Transpose**
+
+The transpose of a matrix is obtained by interchanging its rows and columns.
+
+It is represented by Aᵀ or A'.
+
+Example:
+
+<pre><code>A = [ 8  7 ]
+    [ 2  5 ]
+    [ 4  6 ]
+
+Aᵀ = [ 8  2  4 ]
+     [ 7  5  6 ]</code></pre>
+
+Order changes from 3 × 2 to 2 × 3.
+
+<h4>Applications of Matrices in AI</h4>
+
+1. Image Processing: Images are represented as matrices of pixel values.
+2. Recommender Systems: Matrices connect users with products they have purchased or viewed.
+3. Natural Language Processing: Vectors represent word distributions in documents.
+
+**Pixel values:**
+
+In a grayscale image:
+- 0 represents black.
+- 255 represents white.
+- Values between them represent shades of grey.
+
+A digital image is stored as numerical matrix data.
+
+<h3>9. Data Preprocessing</h3>
+
+<div class="card definition">
+  **Data Preprocessing:** The process of cleaning, transforming, reducing, integrating and normalising data to make it suitable for machine learning models.
+</div>
+
+<h4>Five major areas</h4>
+
+**1. Data Cleaning**
+
+Removes errors and improves data quality.
+
+- Missing data: Delete rows/columns or replace missing values with estimates.
+- Outliers: Identify and remove, transform or handle extreme observations.
+- Inconsistent data: Correct spelling, formats and data types.
+- Duplicate data: Identify and remove repeated records.
+
+**2. Data Transformation**
+
+- Converts categorical variables into numerical variables.
+- Identifies new features.
+- Modifies existing features when required.
+
+**3. Data Reduction**
+
+- Reduces the number of features.
+- Uses dimensionality reduction.
+- Applies sampling when datasets are too large.
+
+**4. Data Integration and Normalisation**
+
+- Combines data from different sources.
+- Normalisation brings features to a similar scale and distribution.
+
+**5. Feature Selection**
+
+- Selects relevant features.
+- Removes irrelevant information.
+- Keeps features that contribute meaningfully to the target variable.
+
+<div class="flow">
+  <span>Raw Data</span><b>→</b>
+  <span>Cleaning</span><b>→</b>
+  <span>Transformation</span><b>→</b>
+  <span>Reduction</span><b>→</b>
+  <span>Integration & Normalisation</span><b>→</b>
+  <span>Feature Selection</span>
+</div>
+
+<h3>10. Data in Modelling and Evaluation</h3>
+
+After preprocessing, the dataset is split into two parts:
+
+<div class="flow">
+  <span>Preprocessed Dataset</span><b>→</b>
+  <span>Training Dataset</span><b>+</b>
+  <span>Testing Dataset</span>
+</div>
+
+| Training Dataset | Testing Dataset |
+|---|---|
+| Used to train the model | Used to evaluate the trained model |
+| Helps the model learn patterns | Checks performance on unseen data |
+
+<h4>Evaluation Techniques</h4>
+
+1. Train-Test Split: Train using training data and evaluate using test data.
+2. Cross-Validation: Checks whether model performance is consistent across different subsets.
+3. Error Analysis: Identifies errors and areas requiring improvement.
+
+<h4>Classification Evaluation Metrics</h4>
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- ROC curve.
+
+<h4>Regression Evaluation Metrics</h4>
+
+- Mean Squared Error (MSE).
+- Root Mean Squared Error (RMSE).
+- Mean Absolute Error (MAE).
+- R-squared.
+
+<h3>11. Chapter 5: Exam Preparation</h3>
+
+Focus particularly on:
+- Data literacy and its importance.
+- Primary vs secondary sources.
+- Collection methods and examples.
+- Four levels of measurement.
+- Discrete vs continuous data.
+- Mean, median and mode.
+- Variance and standard deviation.
+- Five graph types and their functions.
+- Matrix order and operations.
+- Applications of matrices in AI.
+- Five preprocessing areas.
+- Training vs testing data.
+- Classification vs regression metrics.
+
+<div class="mindmap">
+  <h3>CHAPTER 5 — COMPLETE MIND MAP</h3>
+  <div class="map-root">DATA LITERACY</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>1. Data Literacy</strong>
+      <ul>
+        <li>Find and use data</li>
+        <li>Collect</li>
+        <li>Organise</li>
+        <li>Check quality</li>
+        <li>Analyse ethically</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>2. Data Collection</strong>
+      <ul>
+        <li>Primary: Survey, Interview, Observation, Experiment, Questionnaire</li>
+        <li>Secondary: Social Media, Web Scraping, Satellite, Online Platforms</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>3. Measurement Levels</strong>
+      <ul>
+        <li>Nominal: Name only</li>
+        <li>Ordinal: Order</li>
+        <li>Interval: Equal differences, no true zero</li>
+        <li>Ratio: True zero</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>4. Statistics</strong>
+      <ul>
+        <li>Mean = Σx/n</li>
+        <li>Median = Middle</li>
+        <li>Mode = Most frequent</li>
+        <li>Variance = Spread</li>
+        <li>SD = √Variance</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>5. Visualisation</strong>
+      <ul>
+        <li>Line: plot()</li>
+        <li>Bar: bar()</li>
+        <li>Histogram: hist()</li>
+        <li>Scatter: scatter()</li>
+        <li>Pie: pie()</li>
+        <li>Library: Matplotlib</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>6. Matrices</strong>
+      <ul>
+        <li>Rows × Columns</li>
+        <li>Addition</li>
+        <li>Subtraction</li>
+        <li>Transpose</li>
+        <li>Image processing</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>7. Preprocessing</strong>
+      <ul>
+        <li>Cleaning</li>
+        <li>Transformation</li>
+        <li>Reduction</li>
+        <li>Integration</li>
+        <li>Normalisation</li>
+        <li>Feature selection</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>8. Modelling</strong>
+      <ul>
+        <li>Training dataset</li>
+        <li>Testing dataset</li>
+        <li>Train-test split</li>
+        <li>Cross-validation</li>
+        <li>Error analysis</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>9. Evaluation</strong>
+      <ul>
+        <li>Classification: Accuracy, Precision, Recall, F1, ROC</li>
+        <li>Regression: MSE, RMSE, MAE, R²</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="revision">
+  <h3>CHAPTER 5 — ONE-LOOK REVISION</h3>
+  <div class="revision-grid">
+    <div><strong>Data Literacy</strong>Find, collect, organise, check, analyse and use data ethically.</div>
+    <div><strong>Data sources</strong>Primary and Secondary.</div>
+    <div><strong>Measurement</strong>Nominal, Ordinal, Interval, Ratio.</div>
+    <div><strong>Central tendency</strong>Mean = Σx/n; Median = middle; Mode = most frequent.</div>
+    <div><strong>Dispersion</strong>Variance = average squared deviation; SD = square root of variance.</div>
+    <div><strong>Visualisation</strong>Line, Bar, Histogram, Scatter, Pie.</div>
+    <div><strong>Matplotlib</strong>plot(), bar(), hist(), scatter(), pie().</div>
+    <div><strong>Matrix</strong>m × n; addition, subtraction, transpose.</div>
+    <div><strong>Preprocessing</strong>Cleaning, Transformation, Reduction, Integration/Normalisation, Feature Selection.</div>
+    <div><strong>Modelling</strong>Training data + Testing data.</div>
+    <div><strong>Classification metrics</strong>Accuracy, Precision, Recall, F1-score, ROC.</div>
+    <div><strong>Regression metrics</strong>MSE, RMSE, MAE, R-squared.</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<!-- FINAL MASTER REVISION -->
+<!-- ================================================= -->
+
+<section class="chapter page-break" id="master">
+
+<div class="chapter-heading">
+  <div class="number">Final Section • All Five Chapters</div>
+  <h2>The Ultimate One-Look Revision</h2>
+  <p>All five units condensed into a single final revision section.</p>
+</div>
+
+<h3>All Five Chapters at a Glance</h3>
+
+<table>
+<tr><th>Chapter</th><th>Central Topic</th><th>Remember</th></tr>
+<tr><td>1. Introduction to AI</td><td>AI fundamentals</td><td>Domains, AI types, ML types, neural networks, benefits and limitations.</td></tr>
+<tr><td>2. Future in AI</td><td>AI careers</td><td>Job roles, skills, tools, industries and resources.</td></tr>
+<tr><td>3. Python</td><td>Programming</td><td>Tokens, data types, operators, loops, CSV, NumPy, Pandas, Sklearn.</td></tr>
+<tr><td>4. Capstone</td><td>Problem solving</td><td>Pattern identification, decomposition, Design Thinking, 5W1H, SDGs.</td></tr>
+<tr><td>5. Data Literacy</td><td>Working with data</td><td>Collection, measurement, statistics, graphs, matrices, preprocessing and evaluation.</td></tr>
+</table>
+
+<h3>1. Definitions You Must Know</h3>
+
+| Term | Quick definition |
+|---|---|
+| AI | Ability of machines to learn patterns and make predictions |
+| ML | Subset of AI that learns from data |
+| DL | Uses multiple levels of calculations inspired by the brain |
+| NLP | Computer interaction with human language |
+| NLU | Understanding human language |
+| NLG | Generating human language |
+| Computer Vision | Understanding visual data |
+| Data Literacy | Ability to find and use data effectively |
+| Capstone Project | Integrated project solving a problem |
+| Decomposition | Breaking a complex problem into smaller parts |
+| Design Thinking | User-centred, iterative problem-solving process |
+| Empathy Map | Tool to understand user needs and behaviour |
+| Matrix | Rectangular arrangement of elements |
+| Data Preprocessing | Preparing data for machine learning |
+
+<h3>2. Must-Remember Comparisons</h3>
+
+| Comparison | Key difference |
+|---|---|
+| AI vs ML | ML is a subset of AI |
+| ML vs DL | DL uses multiple layers of neural networks |
+| Supervised vs Unsupervised | Labelled vs unlabelled data |
+| Primary vs Secondary | Newly collected vs existing data |
+| Nominal vs Ordinal | No order vs order |
+| Interval vs Ratio | No true zero vs true zero |
+| Mean vs Median vs Mode | Average vs middle vs most frequent |
+| Training vs Testing | Learning vs evaluation |
+| Series vs DataFrame | One-dimensional vs two-dimensional |
+| Line vs Bar | Trends vs category comparison |
+
+<h3>3. Important Sequences</h3>
+
+**Machine Learning Workflow**
+
+<div class="flow">
+  <span>Data</span><b>→</b>
+  <span>Training</span><b>→</b>
+  <span>Prediction</span><b>→</b>
+  <span>Evaluation</span>
+</div>
+
+**Design Thinking**
+
+<div class="flow">
+  <span>Empathise</span><b>→</b>
+  <span>Define</span><b>→</b>
+  <span>Ideate</span><b>→</b>
+  <span>Prototype</span><b>→</b>
+  <span>Test</span>
+</div>
+
+**Data Preprocessing**
+
+<div class="flow">
+  <span>Cleaning</span><b>→</b>
+  <span>Transformation</span><b>→</b>
+  <span>Reduction</span><b>→</b>
+  <span>Integration / Normalisation</span><b>→</b>
+  <span>Feature Selection</span>
+</div>
+
+**Scikit-learn**
+
+<div class="flow">
+  <span>Load</span><b>→</b>
+  <span>Split</span><b>→</b>
+  <span>Fit</span><b>→</b>
+  <span>Predict</span><b>→</b>
+  <span>Evaluate</span>
+</div>
+
+<h3>4. All Important Python Functions</h3>
+
+<table>
+<tr><th>Function</th><th>Use</th></tr>
+<tr><td>print()</td><td>Display output</td></tr>
+<tr><td>input()</td><td>Accept user input</td></tr>
+<tr><td>int()</td><td>Integer conversion</td></tr>
+<tr><td>float()</td><td>Float conversion</td></tr>
+<tr><td>str()</td><td>String conversion</td></tr>
+<tr><td>type()</td><td>Find data type</td></tr>
+<tr><td>len()</td><td>Find length</td></tr>
+<tr><td>range()</td><td>Generate a sequence of numbers</td></tr>
+<tr><td>split()</td><td>Split a string</td></tr>
+<tr><td>read_csv()</td><td>Read CSV in Pandas</td></tr>
+<tr><td>head()</td><td>First DataFrame rows</td></tr>
+<tr><td>dropna()</td><td>Remove missing rows</td></tr>
+<tr><td>fit()</td><td>Train a model</td></tr>
+<tr><td>predict()</td><td>Predict output</td></tr>
+<tr><td>accuracy_score()</td><td>Calculate classification accuracy</td></tr>
+</table>
+
+<h3>5. All Important Python Libraries</h3>
+
+| Library | Main function |
+|---|---|
+| math | Mathematical functions |
+| csv | Read and write CSV files |
+| statistics | Statistical calculations |
+| NumPy | Numerical computing |
+| Pandas | Data manipulation and analysis |
+| Scikit-learn | Machine learning |
+| Matplotlib | Data visualisation |
+
+<h3>6. Formula Handbook</h3>
+
+<div class="card important">
+  **Mean**
+
+  <p style="font-size:19px;text-align:center">Mean = Σx / n</p>
+  **Frequency Mean**
+
+  <p style="font-size:19px;text-align:center">Mean = Σfx / n</p>
+  **Median position (odd n)**
+
+  <p style="text-align:center"> (n + 1) / 2 </p>
+  **Population Variance**
+
+  <p style="font-size:18px;text-align:center">σ² = Σ(x − μ)² / N</p>
+  **Standard Deviation**
+
+  <p style="font-size:18px;text-align:center">σ = √σ²</p>
+  **Matrix order**
+
+  <p style="text-align:center">Rows × Columns = m × n</p>
+</div>
+
+<h3>7. Final Mind Map — Entire Syllabus</h3>
+
+<div class="mindmap">
+  <h3>ARTIFICIAL INTELLIGENCE — CLASS XI</h3>
+  <div class="map-root">AI • CLASS XI</div>
+  <div class="map-grid">
+    <div class="map-branch">
+      <strong>CHAPTER 1 — AI FOUNDATIONS</strong>
+      <ul>
+        <li>Definition and evolution</li>
+        <li>Narrow / Broad / General AI</li>
+        <li>Structured / Semi / Unstructured</li>
+        <li>Statistical / NLP / Vision</li>
+        <li>AI → ML → DL</li>
+        <li>Supervised / Unsupervised / RL</li>
+        <li>Benefits and limitations</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>CHAPTER 2 — AI CAREERS</strong>
+      <ul>
+        <li>Nine major job roles</li>
+        <li>Technical skills</li>
+        <li>Soft skills</li>
+        <li>Python / R / Java / C++</li>
+        <li>TensorFlow / NumPy / SciPy</li>
+        <li>Industry applications</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>CHAPTER 3 — PYTHON</strong>
+      <ul>
+        <li>Tokens and identifiers</li>
+        <li>Data types and operators</li>
+        <li>Input and type casting</li>
+        <li>Selection and loops</li>
+        <li>CSV</li>
+        <li>NumPy / Pandas / Sklearn</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>CHAPTER 4 — CAPSTONE</strong>
+      <ul>
+        <li>Pattern identification</li>
+        <li>Problem decomposition</li>
+        <li>Critical and creative thinking</li>
+        <li>Design Thinking</li>
+        <li>Empathy Map</li>
+        <li>5W1H</li>
+        <li>Ideation and SDGs</li>
+      </ul>
+    </div>
+    <div class="map-branch">
+      <strong>CHAPTER 5 — DATA LITERACY</strong>
+      <ul>
+        <li>Data collection</li>
+        <li>Primary / Secondary</li>
+        <li>Four measurement levels</li>
+        <li>Mean / Median / Mode</li>
+        <li>Variance / SD</li>
+        <li>Graphs and matrices</li>
+        <li>Preprocessing</li>
+        <li>Modelling and evaluation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h3>8. Last-Minute Exam Checklist</h3>
+
+<div class="card">
+  <p><strong>Chapter 1</strong></p>
+  <ul>
+    <li>AI definition and evolution.</li>
+    <li>Types and domains of AI.</li>
+    <li>ML, DL and neural networks.</li>
+    <li>Three types of ML.</li>
+    <li>Benefits and limitations.</li>
+  </ul>
+
+  <p><strong>Chapter 2</strong></p>
+  <ul>
+    <li>Job roles and responsibilities.</li>
+    <li>Technical and soft skills.</li>
+    <li>Tools and programming languages.</li>
+    <li>Industries and applications.</li>
+  </ul>
+
+  <p><strong>Chapter 3</strong></p>
+  <ul>
+    <li>Tokens and data types.</li>
+    <li>Operators and type conversion.</li>
+    <li>if-else and loops.</li>
+    <li>CSV operations.</li>
+    <li>NumPy, Pandas and Scikit-learn.</li>
+    <li>Practise the code extracts.</li>
+  </ul>
+
+  <p><strong>Chapter 4</strong></p>
+  <ul>
+    <li>Capstone Project.</li>
+    <li>Problem decomposition.</li>
+    <li>Design Thinking stages.</li>
+    <li>Empathy Map and 5W1H.</li>
+    <li>Ideation techniques and SDGs.</li>
+  </ul>
+
+  <p><strong>Chapter 5</strong></p>
+  <ul>
+    <li>Data sources and collection methods.</li>
+    <li>Measurement levels.</li>
+    <li>Statistical formulas.</li>
+    <li>Graph types and functions.</li>
+    <li>Matrix operations.</li>
+    <li>Preprocessing and evaluation.</li>
+  </ul>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <h2>ARTIFICIAL INTELLIGENCE</h2>
+  <p>Class XI • CBSE • Subject Code 843</p>
+  <p>Complete Revision Handbook • Units 1–5</p>
+  <p>Understand. Practise. Revise.</p>
+</footer>
+
+</body>
+</html>
